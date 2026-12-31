@@ -592,6 +592,18 @@
     .card, .feature, .lead, .glance, .briefs, .trend-box { break-inside: avoid; }
     .page { max-width: none; padding: 0; }
   }
+
+  .toc-inner .toc-home {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    color: var(--ink); font-weight: 600; letter-spacing: .02em; white-space: nowrap;
+  }
+  .toc-inner .toc-home:hover {
+    color: var(--cn); border-color: var(--cn);
+    background: color-mix(in srgb, var(--cn) 6%, transparent);
+  }
+  .topline a.brand:hover { color: var(--cn); }
 </style>
 </head>
 <body>
@@ -600,7 +612,7 @@
   <!-- ================= MASTHEAD ================= -->
   <header class="masthead">
     <div class="topline">
-      <span class="brand">AI DAILY</span>
+      <a class="brand" href="../index.html" title="返回 AI 日报首页">AI DAILY</a>
       <span class="mid">全网 AI 重点与热门 · 国内 + 海外</span>
       <span class="issue">VOL. 003 / 2026.12.30 WED</span>
     </div>
@@ -630,6 +642,7 @@
   <!-- ================= TOC ================= -->
   <nav class="toc" aria-label="版块导航">
     <div class="toc-inner">
+      <a class="toc-home" href="../index.html" data-home-link="1" aria-label="返回 AI 日报首页">← 返回首页</a>
       <a class="toc-brand" href="#top">AI 日报</a>
       <a href="#glance">今日速览</a>
       <a href="#china">01 国内</a>
@@ -1185,7 +1198,7 @@
     </div>
     <div class="footer-bottom">
       <span>AI 日报 · 2026-12-30 · 试刊第 003 期 · 生成时间 18:10 CST</span>
-      <span><a href="#top">回到顶部 ↑</a></span>
+      <span><a href="../index.html">← 返回首页</a> · <a href="#top">回到顶部 ↑</a></span>
     </div>
   </footer>
 
