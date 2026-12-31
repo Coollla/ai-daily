@@ -672,6 +672,9 @@ def build_home(issues):
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="AI 日报首页：每天 10 分钟，读懂 AI 正在改变什么。最新一期与往期归档入口，每日更新。">
 <title>AI 日报 · 首页</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>{CSS}</style>
 </head>
 <body>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""为每日日报补充“返回首页”导航（幂等，不改变日报正文内容）。
+"""为每日日报补充“返回首页”导航与站点图标（幂等，不改变日报正文内容）。
 
 用法:
   python3 add_home_nav.py archive/2026-12-30.html
@@ -31,12 +31,15 @@ BRAND_OLD = '<span class="brand">AI DAILY</span>'
 BRAND_NEW = '<a class="brand" href="../index.html" title="返回 AI 日报首页">AI DAILY</a>'
 FOOTER_OLD = '<span><a href="#top">回到顶部 ↑</a></span>'
 FOOTER_NEW = '<span><a href="../index.html">← 返回首页</a> · <a href="#top">回到顶部 ↑</a></span>'
+FAVICON_LINKS = (
+    '  <link rel="icon" href="../favicon.ico" sizes="any">\n'
+    '  <link rel="icon" href="../favicon.svg" type="image/svg+xml">\n'
+    '  <link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
+)
 
 
 def inject(path: Path) -> bool:
     html = path.read_text(encoding="utf-8")
-    if 'data-home-link="1"' in html:
-        return False
     original = html
     changed = False
 
@@ -60,6 +63,10 @@ def inject(path: Path) -> bool:
 
     if "返回首页</a> · <a href=\"#top\">" not in html and FOOTER_OLD in html:
         html = html.replace(FOOTER_OLD, FOOTER_NEW, 1)
+        changed = True
+
+    if "favicon.svg" not in html and "</head>" in html:
+        html = html.replace("</head>", FAVICON_LINKS + "</head>", 1)
         changed = True
 
     if changed and html != original:
