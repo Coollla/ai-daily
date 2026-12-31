@@ -1,8 +1,69 @@
 {
-  "generated_at": "2026-12-31 10:15",
-  "count": 3,
-  "latest": "2026-12-30",
+  "generated_at": "2026-12-31 10:48",
+  "count": 4,
+  "latest": "2026-12-31",
   "issues": [
+    {
+      "date": "2026-12-31",
+      "date_dot": "2026.12.31",
+      "weekday": "周四",
+      "issue_no": 4,
+      "issue_label": "第 004 期",
+      "vol": "VOL. 004",
+      "accent": "intl",
+      "kicker": "海外 / 模型与知识产权",
+      "title": "SpaceX 被曝用 Claude 回答训练 Grok：一年多、数百人参与",
+      "sub": "《纽约时报》称原计划收集 100 万个编程示例、约 5,000 亿 Token；马斯克否认，称特斯拉已与 Anthropic 签长期协议",
+      "keywords": [
+        "Grok 蒸馏 Claude",
+        "Gemini 案 FBI",
+        "Anthropic ZDR",
+        "拒绝 Claude 许可",
+        "国产算力闭环",
+        "摩尔线程「庐山」",
+        "人形机器人量产",
+        "元点 5,000 台",
+        "三星存储暴跌",
+        "微软 Office 玩具论",
+        "SeedWorld",
+        "香港 AI 防卫"
+      ],
+      "glance": [
+        {
+          "title": "SpaceX 被曝用 Claude 回答训练 Grok；马斯克称数据占比微不足道",
+          "sub": "计划 100 万示例 / 5,000 亿 Token，Anthropic 切断访问",
+          "link": "archive/2026-12-31.html#lead-spacex"
+        },
+        {
+          "title": "Alphabet 认定 Gemini 代码失窃“重大”，FBI 介入；Anthropic 称也挫败类似入侵",
+          "sub": "SEC 8-K Item 1.05；Hydrogen 与 Carbon 代码被复制",
+          "link": "archive/2026-12-31.html#intl-gemini"
+        },
+        {
+          "title": "摩尔线程「庐山」纯国产晶圆 + 智谱 1GW 数据中心全用国产芯片",
+          "sub": "全国产十万卡集群；今年国产 AI 芯片份额预计 80%+",
+          "link": "archive/2026-12-31.html#cn-compute"
+        },
+        {
+          "title": "元点 M1 交付 5,000 台；吉利 EvaBot 2027 年进厂进店",
+          "sub": "日产能超 100 台；人形机器人从演示走向交付",
+          "link": "archive/2026-12-31.html#cn-humanoid"
+        },
+        {
+          "title": "Anthropic 收紧 ZDR；数学家称 Opus 5.6 难以用于研究，1.8 万仓库改用「拒绝 Claude」许可",
+          "sub": "30 天默认保留；MITNC 1.0 获近 24 万颗星",
+          "link": "archive/2026-12-31.html#intl-anthropic-trust"
+        },
+        {
+          "title": "字节 SeedWorld 可编程 4D 世界模型；NEJM AI 将 AI 检查纳入评审",
+          "sub": "物理、长期记忆与声音；2027 年起外部审稿人减至 1 人",
+          "link": "archive/2026-12-31.html#intl-seedworld"
+        }
+      ],
+      "items": 43,
+      "sources": 19,
+      "url": "archive/2026-12-31.html"
+    },
     {
       "date": "2026-12-30",
       "date_dot": "2026.12.30",
