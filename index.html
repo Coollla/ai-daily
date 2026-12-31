@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="AI 日报 · 2026年12月30日：全网 AI 重点与热门资讯，国内 + 海外，一份日报读完。">
-<title>AI日报 · 2026年12月30日</title>
+<meta name="description" content="AI 日报首页：每天 10 分钟，读懂 AI 正在改变什么。最新一期与往期归档入口，每日更新。">
+<title>AI 日报 · 首页</title>
 <style>
   :root {
     --f-ink: #191815;
@@ -13,7 +13,6 @@
     --f-ink-3: #89857a;
     --f-paper: #fbfaf5;
     --f-panel: #f5f3ec;
-    --f-panel-2: #edeae0;
     --f-line: #e2ded3;
     --f-line-2: #c8c2b3;
     --f-cn: #c43c2b;
@@ -30,7 +29,6 @@
       --f-ink-3: #8a867c;
       --f-paper: #121310;
       --f-panel: #1a1b18;
-      --f-panel-2: #22231f;
       --f-line: #2e302a;
       --f-line-2: #45473e;
       --f-cn: #ff7b67;
@@ -65,20 +63,21 @@
     text-rendering: optimizeLegibility;
   }
   a { color: inherit; text-decoration: none; }
-  .nowrap { white-space: nowrap; }
   a:focus-visible { outline: 2px solid var(--intl); outline-offset: 3px; border-radius: 2px; }
   ::selection { background: color-mix(in srgb, var(--cn) 22%, transparent); }
-  .page { max-width: 1180px; margin: 0 auto; padding: 0 32px 64px; color: var(--ink); }
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 32px 56px; color: var(--ink); }
+  .accent-cn { --accent: var(--cn); }
+  .accent-intl { --accent: var(--intl); }
 
   /* ---------- Masthead ---------- */
-  .masthead {
+  .site-header {
     position: relative;
     margin-top: 22px;
-    padding: 10px 0 22px;
+    padding: 0 0 22px;
     border-top: 4px solid var(--ink);
     border-bottom: 1px solid var(--line-2);
   }
-  .masthead::after {
+  .site-header::after {
     content: "";
     position: absolute; right: 0; bottom: 0; width: 38%; height: 1px;
     background: linear-gradient(90deg, transparent, var(--cn));
@@ -86,22 +85,21 @@
   }
   .topline {
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    padding-top: 10px;
+    padding-top: 11px;
     font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
     text-transform: uppercase; color: var(--ink-2);
   }
   .topline .brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
   .topline .brand::before { content: ""; width: 7px; height: 7px; background: var(--cn); display: inline-block; }
   .topline .mid { color: var(--ink-3); }
-  .topline .issue { white-space: nowrap; }
-  .masthead-main {
+  .masthead {
     display: flex; justify-content: space-between; align-items: flex-end;
     gap: 28px; flex-wrap: wrap; margin-top: 12px;
   }
   .title {
     margin: 0; display: flex; align-items: baseline; gap: .08em;
     font-family: var(--serif); font-weight: 900;
-    font-size: clamp(68px, 12.5vw, 158px); line-height: .86; letter-spacing: -.045em;
+    font-size: clamp(64px, 11.5vw, 148px); line-height: .86; letter-spacing: -.045em;
     white-space: nowrap;
   }
   .title .ai {
@@ -114,195 +112,209 @@
     display: inline-block; width: .13em; height: .13em; border-radius: 50%;
     background: var(--cn); margin-left: .05em; transform: translateY(-.06em);
   }
-  .masthead-side { text-align: right; padding-bottom: 4px; }
   .tagline {
-    margin: 0; font-family: var(--serif); font-weight: 700;
-    font-size: clamp(17px, 1.8vw, 22px); line-height: 1.45; letter-spacing: .01em;
+    margin: 12px 0 0; font-family: var(--serif); font-weight: 700;
+    font-size: clamp(16px, 1.7vw, 21px); line-height: 1.45; letter-spacing: .01em;
   }
-  .dateline {
-    margin: 9px 0 0; font-family: var(--mono); font-size: 11px;
-    letter-spacing: .06em; color: var(--ink-2);
+  .head-side { text-align: right; padding-bottom: 4px; }
+  .update-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 11px; border: 1px solid var(--line-2); border-radius: 999px;
+    background: var(--panel); font-family: var(--mono); font-size: 10px;
+    letter-spacing: .05em; color: var(--ink-2);
   }
-  .dateline .trial {
-    display: inline-block; margin-left: 8px; padding: 1px 6px;
-    border: 1px solid var(--cn); color: var(--cn); border-radius: 2px;
-    font-size: 10px; letter-spacing: .08em;
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--cn);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cn) 14%, transparent);
+    flex: none;
   }
-  .keywords {
-    display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px;
+  .head-url {
+    margin: 11px 0 0 auto; font-family: var(--mono); font-size: 11px;
+    letter-spacing: .03em; color: var(--ink); border-bottom: 1px solid var(--line-2);
+    display: block; width: fit-content; padding-bottom: 2px;
   }
-  .kw {
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: .02em;
-    padding: 4px 9px; border: 1px solid var(--line-2); border-radius: 999px;
-    color: var(--ink-2); white-space: nowrap;
-  }
-  .kw.hot-cn {
-    color: var(--cn); border-color: color-mix(in srgb, var(--cn) 42%, var(--line));
-    background: color-mix(in srgb, var(--cn) 6%, transparent);
-  }
-  .kw.hot-intl {
-    color: var(--intl); border-color: color-mix(in srgb, var(--intl) 42%, var(--line));
-    background: color-mix(in srgb, var(--intl) 6%, transparent);
-  }
+  .head-latest { margin: 8px 0 0; font-size: 11.5px; color: var(--ink-2); }
 
-  /* ---------- TOC ---------- */
-  .toc {
-    position: sticky; top: 0; z-index: 50;
+  /* ---------- Home nav ---------- */
+  .home-nav {
+    position: sticky; top: 0; z-index: 60;
     margin: 0 -32px; padding: 0 32px;
     background: color-mix(in srgb, var(--paper) 90%, transparent);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
-  .toc-inner {
-    display: flex; align-items: center; gap: 22px;
-    height: 44px; overflow-x: auto; scrollbar-width: none;
+  .home-nav-inner {
+    display: flex; align-items: center; gap: 24px;
+    height: 46px; overflow-x: auto; scrollbar-width: none;
     font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em;
     color: var(--ink-2); white-space: nowrap;
   }
-  .toc-inner::-webkit-scrollbar { display: none; }
-  .toc-inner a { padding: 4px 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
-  .toc-inner a:hover { color: var(--cn); border-color: var(--cn); }
-  .toc-inner .toc-brand { color: var(--ink); font-weight: 700; letter-spacing: .1em; }
-  .toc-inner .toc-date { margin-left: auto; color: var(--ink-3); }
+  .home-nav-inner::-webkit-scrollbar { display: none; }
+  .home-nav-inner a { padding: 4px 0; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+  .home-nav-inner a:hover { color: var(--cn); border-color: var(--cn); }
+  .home-nav-inner .nav-brand { color: var(--ink); font-weight: 700; letter-spacing: .1em; }
+  .home-nav-inner .nav-ext { color: var(--ink-2); }
+  .home-nav-inner .nav-date { margin-left: auto; color: var(--ink-3); }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(300px, .82fr);
-    gap: 22px; padding: 30px 0 26px;
+  /* ---------- Latest ---------- */
+  .latest { padding: 30px 0 26px; }
+  .latest-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px 18px;
+    flex-wrap: wrap; margin-bottom: 14px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-2);
   }
-  .lead {
-    position: relative; overflow: hidden;
-    display: flex; flex-direction: column;
-    padding: 32px 34px 24px;
-    border: 1px solid var(--line); border-top: 3px solid var(--cn);
+  .latest-head-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .live-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--cn); font-weight: 700; letter-spacing: .08em;
+  }
+  .latest-head-left .sep { color: var(--ink-3); }
+  .latest-head-right { display: flex; align-items: center; gap: 12px; color: var(--ink-3); }
+  .latest-head-right a { color: var(--cn); border-bottom: 1px solid transparent; }
+  .latest-head-right a:hover { border-color: var(--cn); }
+  .latest-grid {
+    display: grid; grid-template-columns: minmax(0, 1.52fr) minmax(300px, .85fr);
+    gap: 22px;
+  }
+  .latest-main {
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    padding: 30px 34px 24px;
+    border: 1px solid var(--line); border-top: 3px solid var(--accent);
     border-radius: 3px;
-    background:
-      linear-gradient(155deg, color-mix(in srgb, var(--cn) 7%, var(--panel)), var(--panel) 58%);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 7%, var(--panel)), var(--panel) 58%);
   }
-  .lead::after {
+  .latest-main::after {
     content: ""; position: absolute; right: -70px; top: -70px;
     width: 230px; height: 230px; border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--cn) 22%, transparent);
-    box-shadow: 0 0 0 28px color-mix(in srgb, var(--cn) 4%, transparent),
-                0 0 0 58px color-mix(in srgb, var(--cn) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    box-shadow: 0 0 0 28px color-mix(in srgb, var(--accent) 4%, transparent),
+                0 0 0 58px color-mix(in srgb, var(--accent) 3%, transparent);
     pointer-events: none;
   }
-  .kicker {
+  .ghost-no {
+    position: absolute; right: 10px; top: -16px; z-index: 0;
+    font-family: var(--serif); font-weight: 900;
+    font-size: clamp(150px, 17vw, 235px); line-height: 1;
+    letter-spacing: -.07em; color: color-mix(in srgb, var(--accent) 9%, transparent);
+    pointer-events: none; user-select: none;
+  }
+  .latest-main > *:not(.ghost-no) { position: relative; z-index: 1; }
+  .latest-kicker {
     display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
     font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
     text-transform: uppercase; color: var(--ink-2);
   }
-  .kicker .badge {
+  .latest-kicker .badge {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 3px 8px; border-radius: 2px;
-    background: var(--cn); color: var(--paper);
+    background: var(--accent); color: var(--paper);
     font-weight: 700; letter-spacing: .08em;
   }
-  .kicker .badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-  .kicker .sep { color: var(--ink-3); }
-  .lead h2 {
+  .latest-kicker .badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .latest-main h2 {
     margin: 16px 0 8px; max-width: 15em;
     font-family: var(--serif); font-weight: 900;
-    font-size: clamp(34px, 4.4vw, 54px); line-height: 1.18; letter-spacing: -.02em;
+    font-size: clamp(32px, 3.9vw, 48px); line-height: 1.2; letter-spacing: -.02em;
     text-wrap: balance;
   }
-  .lead .sub {
-    margin: 0 0 18px; font-size: clamp(16px, 1.6vw, 19px); font-weight: 600;
-    color: var(--ink-2); letter-spacing: .01em;
+  .latest-main h2 a:hover { color: var(--accent); }
+  .latest-sub {
+    margin: 0 0 16px; font-size: clamp(15px, 1.5vw, 18px); font-weight: 600;
+    color: var(--ink-2); line-height: 1.65; letter-spacing: .01em;
   }
-  .lead p.body { margin: 0 0 12px; font-size: 14.5px; line-height: 1.85; color: var(--ink-2); max-width: 60em; }
-  .lead p.body strong { color: var(--ink); font-weight: 600; }
-  .lead-facts {
-    list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 0; margin: 16px 0 16px; padding: 0;
-    border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
+  .latest-points { list-style: none; margin: 2px 0 18px; padding: 0; border-top: 1px solid var(--line); }
+  .latest-points li {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px dashed var(--line);
+    font-size: 13.2px; line-height: 1.65;
   }
-  .lead-facts li { padding: 12px 14px 12px 0; min-width: 0; }
-  .lead-facts li + li { padding-left: 14px; border-left: 1px solid var(--line); }
-  .lead-facts b { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.25; letter-spacing: 0; }
-  .lead-facts span { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
-  .lead .why {
-    margin: 2px 0 18px; padding: 12px 15px;
-    border-left: 2px solid var(--cn);
-    background: color-mix(in srgb, var(--cn) 5%, transparent);
-    font-size: 13.5px; line-height: 1.75; color: var(--ink-2);
+  .latest-points li span {
+    flex: none; font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; color: var(--accent);
   }
-  .lead .why b { color: var(--cn); font-weight: 600; margin-right: 4px; }
+  .latest-points li a { font-weight: 600; color: var(--ink); }
+  .latest-points li a:hover { color: var(--accent); }
+  .latest-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+  .latest-tags span {
+    font-family: var(--mono); font-size: 9.5px; line-height: 1.45;
+    padding: 3px 7px; border: 1px solid var(--line); border-radius: 2px;
+    background: color-mix(in srgb, var(--paper) 55%, transparent);
+    color: var(--ink-2); white-space: nowrap;
+  }
+  .latest-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: auto; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 2px;
+    background: var(--ink); color: var(--paper);
+    font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn-primary span { font-family: var(--mono); }
+  .btn-primary:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--ink) 86%, var(--accent)); }
+  .latest-meta { font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--ink-3); }
 
-  .glance {
+  .latest-side {
     display: flex; flex-direction: column; min-width: 0;
-    padding: 24px 24px 18px;
+    padding: 22px 22px 14px;
     border: 1px solid var(--line); border-top: 3px solid var(--ink);
     border-radius: 3px; background: var(--panel);
   }
-  .glance-head {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line-2);
+  .side-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding-bottom: 11px; border-bottom: 1px solid var(--line-2);
   }
-  .glance-head h2 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
-  .glance-head span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; color: var(--ink-3); }
-  .glance ol { list-style: none; margin: 0; padding: 0; counter-reset: g; flex: 1; }
-  .glance li {
-    counter-increment: g; position: relative;
-    padding: 12px 0 12px 32px; border-bottom: 1px dashed var(--line);
-    font-size: 13.5px; line-height: 1.6;
-  }
-  .glance li:last-child { border-bottom: none; }
-  .glance li::before {
-    content: counter(g, decimal-leading-zero);
-    position: absolute; left: 0; top: 13px;
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--cn);
-  }
-  .glance li a { font-weight: 600; color: var(--ink); }
-  .glance li a:hover { color: var(--cn); }
-  .glance li .glance-sub { display: block; margin-top: 2px; color: var(--ink-3); font-size: 11.5px; }
-  .glance .glance-foot {
-    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+  .side-head h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+  .side-head span { font-family: var(--mono); font-size: 9px; letter-spacing: .15em; color: var(--ink-3); }
+  .side-list { list-style: none; margin: 0; padding: 0; flex: 1; }
+  .side-list li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .side-list li:last-child { border-bottom: none; }
+  .side-list .n { flex: none; padding-top: 3px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; color: var(--cn); }
+  .side-list a { display: block; font-size: 13px; font-weight: 600; line-height: 1.55; color: var(--ink); }
+  .side-list a:hover { color: var(--cn); }
+  .side-list .sub { display: block; margin-top: 2px; font-size: 11.2px; line-height: 1.5; color: var(--ink-3); }
+  .side-foot {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-3);
+    padding-top: 11px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .03em; color: var(--ink-3);
   }
-  .glance .glance-foot a { color: var(--cn); white-space: nowrap; }
+  .side-foot a { color: var(--cn); white-space: nowrap; }
 
   /* ---------- Stats band ---------- */
-  .stats {
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  .home-stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
-    margin-bottom: 4px;
   }
-  .stat { padding: 20px 16px 18px; min-width: 0; border-right: 1px solid var(--line); }
-  .stat:first-child { padding-left: 0; }
-  .stat:last-child { border-right: none; padding-right: 0; }
-  .stat b {
+  .stat-cell { padding: 18px 16px 16px; min-width: 0; border-right: 1px solid var(--line); }
+  .stat-cell:first-child { padding-left: 0; }
+  .stat-cell:last-child { border-right: none; padding-right: 0; }
+  .stat-cell b {
     display: block; font-family: var(--serif); font-weight: 800;
     font-size: clamp(28px, 3vw, 38px); line-height: 1; letter-spacing: -.02em;
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .stat b em, .stat b small {
+  .stat-cell b em {
     font-style: normal; font-family: var(--sans); font-weight: 600;
     font-size: .42em; letter-spacing: 0; color: var(--cn); margin-left: 2px;
   }
-  .stat span { display: block; margin-top: 9px; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
+  .stat-cell span { display: block; margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
 
-  /* ---------- Sections ---------- */
-  .section { padding-top: 44px; }
-  .section-cn { --accent: var(--cn); }
-  .section-world { --accent: var(--intl); }
-  .section-trend { --accent: var(--gold); }
+  /* ---------- Archive ---------- */
+  .archive-section { padding-top: 42px; }
   .section-head {
     display: flex; align-items: flex-end; gap: 16px;
     padding-bottom: 14px; margin-bottom: 20px;
     border-bottom: 2px solid var(--ink);
   }
-  .section-no {
-    flex: none; font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
-    color: var(--accent); border: 1px solid currentColor; padding: 4px 7px;
+  .section-tag {
+    flex: none; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em;
+    color: var(--gold); border: 1px solid currentColor; padding: 4px 7px;
     border-radius: 2px; transform: translateY(-4px); line-height: 1;
   }
   .section-title-wrap { min-width: 0; }
   .section-title {
     margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
     font-family: var(--serif); font-weight: 900;
-    font-size: clamp(30px, 3.8vw, 42px); line-height: 1.05; letter-spacing: -.02em;
+    font-size: clamp(30px, 3.7vw, 42px); line-height: 1.05; letter-spacing: -.02em;
   }
   .section-title small {
     font-family: var(--mono); font-size: 11px; font-weight: 400;
@@ -315,281 +327,193 @@
     white-space: nowrap;
   }
 
-  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
-  .feature {
-    position: relative; overflow: hidden; display: flex; flex-direction: column;
-    padding: 24px 26px 18px;
-    border: 1px solid var(--line); border-radius: 3px;
-    background: var(--panel);
-  }
-  .feature::before {
-    content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2px;
-    background: linear-gradient(90deg, var(--accent), transparent 70%);
-  }
-  .feature .card-top { margin-bottom: 13px; }
-  .feature h3 {
-    margin: 0 0 11px; font-family: var(--serif); font-weight: 800;
-    font-size: clamp(23px, 2.35vw, 31px); line-height: 1.34; letter-spacing: -.01em;
-    text-wrap: balance;
-  }
-  .feature p { margin: 0 0 11px; font-size: 14px; line-height: 1.82; color: var(--ink-2); }
-  .feature p strong { color: var(--ink); font-weight: 600; }
-  .feature p.note { font-size: 13px; color: var(--ink-3); }
-  .feature .meta { margin-top: auto; }
-
-  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .card-no { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--ink-3); white-space: nowrap; }
-  .tag {
-    display: inline-block; padding: 3px 7px; border-radius: 2px;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .04em; line-height: 1.4;
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
-    background: color-mix(in srgb, var(--accent) 6%, transparent);
-    white-space: nowrap;
-  }
-
-  .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .card {
-    position: relative; display: flex; flex-direction: column;
-    padding: 21px 22px 16px;
-    border: 1px solid var(--line); border-radius: 3px;
-    background: var(--panel);
+  .issues-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .issue-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 3px; background: var(--panel);
     transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
   }
-  .card::after {
-    content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 2px;
-    background: var(--accent); transform: scaleX(0); transform-origin: left;
-    transition: transform .2s ease;
+  .issue-card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 24px 44px -32px rgba(0,0,0,.4); }
+  .cover-link { display: block; padding: 14px 14px 0; }
+  .cover {
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    aspect-ratio: 1.08 / 1; padding: 15px 16px 11px;
+    border: 1px solid var(--line-2); border-radius: 2px;
+    background: color-mix(in srgb, var(--paper) 84%, var(--panel));
   }
-  .card:hover { transform: translateY(-2px); border-color: var(--line-2); box-shadow: 0 18px 34px -26px rgba(0,0,0,.35); }
-  .card:hover::after { transform: scaleX(1); }
-  .card .card-top { margin-bottom: 11px; }
-  .card h3 {
-    margin: 0 0 9px; font-family: var(--serif); font-weight: 700;
-    font-size: clamp(19px, 1.8vw, 22px); line-height: 1.42; letter-spacing: -.005em;
+  .cover::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--accent); }
+  .cover::after {
+    content: ""; position: absolute; right: -34px; top: -34px; width: 120px; height: 120px;
+    border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 5%, transparent),
+                0 0 0 36px color-mix(in srgb, var(--accent) 3%, transparent);
+    pointer-events: none;
+  }
+  .cover > * { position: relative; z-index: 1; }
+  .cover-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--line-2);
+    font-family: var(--mono); font-size: 8px; letter-spacing: .1em; color: var(--ink-3);
+  }
+  .cover-top .logo { font-family: var(--serif); font-weight: 900; font-size: 14px; letter-spacing: -.03em; color: var(--ink); }
+  .cover-kicker {
+    margin-top: 10px; font-family: var(--mono); font-size: 8px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .cover-title {
+    margin-top: 6px; font-family: var(--serif); font-weight: 900;
+    font-size: clamp(17px, 1.55vw, 21px); line-height: 1.34; letter-spacing: -.01em;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     text-wrap: balance;
   }
-  .card p { margin: 0 0 13px; font-size: 13.5px; line-height: 1.78; color: var(--ink-2); }
-  .card p strong { color: var(--ink); font-weight: 600; }
-  .card .meta { margin-top: auto; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 1px 0 13px; }
-  .chip {
-    font-family: var(--mono); font-size: 10px; line-height: 1.45;
-    padding: 4px 7px; border: 1px solid var(--line); border-radius: 2px;
-    background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--ink-2);
-    white-space: nowrap;
+  .cover-lines { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 5px; }
+  .cover-lines i { display: block; height: 3px; border-radius: 1px; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .cover-lines i:nth-child(1) { width: 100%; }
+  .cover-lines i:nth-child(2) { width: 86%; }
+  .cover-lines i:nth-child(3) { width: 58%; }
+  .cover-bottom {
+    margin-top: 9px; padding-top: 6px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 8px;
+    font-family: var(--mono); font-size: 8px; letter-spacing: .03em; color: var(--ink-3);
   }
-  .chip b { color: var(--ink); font-weight: 600; }
-
-  .meta {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px;
-    padding-top: 11px; border-top: 1px solid var(--line);
-    font-family: var(--mono); font-size: 10px; letter-spacing: .02em; color: var(--ink-3);
+  .issue-info { display: flex; flex-direction: column; flex: 1; padding: 13px 18px 15px; }
+  .issue-meta {
+    display: flex; justify-content: space-between; gap: 10px;
+    margin-bottom: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; color: var(--ink-3);
   }
-  .meta .src b { font-weight: 500; color: var(--ink-2); }
-  .meta a.read { color: var(--accent); white-space: nowrap; border-bottom: 1px solid transparent; transition: border-color .15s; }
-  .meta a.read:hover { border-color: currentColor; }
-
-  /* Tiny visual components inside feature cards */
-  .trail { display: flex; align-items: stretch; gap: 7px; margin: 2px 0 13px; }
-  .trail-item {
-    flex: 1; min-width: 0; padding: 9px 10px;
+  .issue-meta .no { color: var(--accent); }
+  .issue-info h3 {
+    margin: 0 0 6px; font-family: var(--serif); font-weight: 800;
+    font-size: clamp(18px, 1.65vw, 21px); line-height: 1.38; letter-spacing: -.005em;
+    text-wrap: balance;
+  }
+  .issue-info h3 a:hover { color: var(--accent); }
+  .issue-info .issue-sub { margin: 0 0 12px; font-size: 12.3px; line-height: 1.65; color: var(--ink-2); }
+  .issue-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; margin-bottom: 11px; }
+  .issue-tag {
+    font-family: var(--mono); font-size: 9px; line-height: 1.4; padding: 3px 6px;
     border: 1px solid var(--line); border-radius: 2px;
-    background: color-mix(in srgb, var(--paper) 55%, transparent);
+    background: color-mix(in srgb, var(--ink) 3%, transparent);
+    color: var(--ink-2); white-space: nowrap;
   }
-  .trail-item .d { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .03em; color: var(--ink-3); white-space: nowrap; }
-  .trail-item .v { display: block; margin-top: 4px; font-family: var(--serif); font-weight: 800; font-size: clamp(17px, 1.8vw, 22px); line-height: 1.15; white-space: nowrap; }
-  .trail-item.hot { border-color: color-mix(in srgb, var(--cn) 55%, var(--line)); background: color-mix(in srgb, var(--cn) 8%, transparent); }
-  .trail-item.hot .v { color: var(--cn); }
-  .trail-arrow { align-self: center; flex: none; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .issue-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding-top: 10px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; color: var(--ink-3);
+  }
+  .issue-foot a { color: var(--accent); white-space: nowrap; }
+  .issue-foot a:hover { text-decoration: underline; }
 
-  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 6px; margin: 2px 0 13px; }
-  .flow-step {
-    min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 2px;
-    font-size: 12px; line-height: 1.5; color: var(--ink-2);
-    background: color-mix(in srgb, var(--paper) 55%, transparent);
-  }
-  .flow-step em { display: block; font-style: normal; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; color: var(--cn); margin-bottom: 3px; }
-  .flow-arrow { align-self: center; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-
-  .rule-list { list-style: none; counter-reset: r; margin: 0 0 13px; padding: 0; border-top: 1px solid var(--line); }
-  .rule-list li {
-    counter-increment: r; position: relative; padding: 8px 0 8px 30px;
-    border-bottom: 1px dashed var(--line); font-size: 13.5px; line-height: 1.6; color: var(--ink);
-  }
-  .rule-list li::before {
-    content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 9px;
-    font-family: var(--mono); font-size: 10px; color: var(--cn); letter-spacing: .04em;
-  }
-  .rule-list li:last-child { border-bottom: none; }
-
-  .data-row {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
-    margin: 2px 0 13px; padding: 11px 0;
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  }
-  .data-row.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .data-row b { display: block; font-family: var(--serif); font-weight: 800; font-size: clamp(22px, 2.2vw, 29px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
-  .data-row span { display: block; margin-top: 5px; font-size: 10.5px; line-height: 1.45; color: var(--ink-3); }
-  .code-strip {
-    margin: 0 0 13px; padding: 8px 10px;
-    font-family: var(--mono); font-size: 10px; line-height: 1.55; overflow-wrap: anywhere;
-    color: var(--ink-2);
-    border-left: 2px solid var(--accent);
-    background: color-mix(in srgb, var(--ink) 4%, transparent);
-  }
-
-  /* ---------- Quick briefs ---------- */
-  .briefs {
-    margin-top: 18px; padding: 20px 24px 16px;
-    border: 1px solid var(--line); border-radius: 3px;
-    background: var(--panel);
-  }
-  .briefs-head {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-    padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line-2);
-  }
-  .briefs-head h3 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
-  .briefs-head span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .15em; color: var(--ink-3); white-space: nowrap; }
-  .brief-list {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 34px;
-  }
-  .brief-list li {
-    position: relative; padding: 10px 0 10px 18px;
-    border-bottom: 1px dashed var(--line);
-    font-size: 13px; line-height: 1.68; color: var(--ink);
-  }
-  .brief-list li::before {
-    content: "↗"; position: absolute; left: 0; top: 10px;
-    font-family: var(--mono); font-size: 10.5px; color: var(--accent);
-  }
-  .brief-list li a { font-weight: 600; }
-  .brief-list li a:hover { color: var(--accent); }
-  .brief-list .bsrc { margin-left: 4px; font-family: var(--mono); font-size: 10px; color: var(--ink-3); white-space: nowrap; }
-
-  /* ---------- Trend ---------- */
-  .trend-box {
-    padding: 28px 28px 24px;
+  /* ---------- About ---------- */
+  .about-section { padding-top: 42px; }
+  .about-panel {
+    display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(290px, .68fr);
+    gap: 30px; padding: 30px 30px 28px;
     border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 3px;
     background: var(--panel);
   }
-  .trend-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .trend-item { padding-top: 13px; border-top: 1px solid var(--line-2); min-width: 0; }
-  .trend-item .no { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--gold); }
-  .trend-item h3 {
-    margin: 8px 0 9px; font-family: var(--serif); font-weight: 800;
-    font-size: clamp(20px, 2vw, 24px); line-height: 1.36; letter-spacing: -.005em;
+  .about-label { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .about-title {
+    margin: 10px 0 10px; font-family: var(--serif); font-weight: 900;
+    font-size: clamp(28px, 3.2vw, 38px); line-height: 1.24; letter-spacing: -.015em;
     text-wrap: balance;
   }
-  .trend-item p { margin: 0; font-size: 13.5px; line-height: 1.82; color: var(--ink-2); }
-  .trend-item p strong { color: var(--ink); font-weight: 600; }
-
-  .editor-note {
-    margin-top: 26px; padding: 18px 22px 16px;
-    border-left: 3px solid var(--cn);
-    background: color-mix(in srgb, var(--cn) 5%, transparent);
+  .about-copy { margin: 0 0 22px; font-size: 14px; line-height: 1.82; color: var(--ink-2); max-width: 42em; }
+  .about-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .about-step { padding-top: 11px; border-top: 1px solid var(--line-2); min-width: 0; }
+  .about-step b { display: block; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: .08em; color: var(--gold); }
+  .about-step h3 { margin: 7px 0 5px; font-family: var(--serif); font-size: 19px; line-height: 1.35; font-weight: 800; }
+  .about-step p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+  .about-card {
+    display: flex; flex-direction: column;
+    padding: 20px 20px 18px; border: 1px solid var(--line-2); border-radius: 2px;
+    background: color-mix(in srgb, var(--paper) 62%, transparent);
   }
-  .editor-note .label { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--cn); }
-  .editor-note p {
-    margin: 0; font-family: var(--serif); font-weight: 600;
-    font-size: clamp(18px, 2vw, 23px); line-height: 1.65; letter-spacing: .005em;
+  .about-card-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--ink-3); }
+  .about-url {
+    margin: 9px 0 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.6;
+    color: var(--ink); border-bottom: 1px solid var(--line-2); padding-bottom: 8px;
+    overflow-wrap: anywhere;
   }
-
-  .calendar { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .cal-item {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 10px; border: 1px solid var(--line); border-radius: 2px;
-    font-size: 11.5px; line-height: 1.4; color: var(--ink-2);
-    background: color-mix(in srgb, var(--paper) 45%, transparent);
+  .about-card dl { margin: 0 0 16px; padding: 0; }
+  .about-card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12px; line-height: 1.5; }
+  .about-card dl div:last-child { border-bottom: none; }
+  .about-card dt { color: var(--ink-3); flex: none; }
+  .about-card dd { margin: 0; text-align: right; color: var(--ink); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+    padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 2px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--ink-2);
+    transition: color .15s, border-color .15s, background .15s;
   }
-  .cal-item b { font-family: var(--mono); font-weight: 600; font-size: 10.5px; color: var(--gold); letter-spacing: .02em; white-space: nowrap; }
+  .btn-outline:hover { color: var(--cn); border-color: var(--cn); background: color-mix(in srgb, var(--cn) 5%, transparent); }
 
   /* ---------- Footer ---------- */
-  .footer {
-    margin-top: 46px; padding-top: 20px;
-    border-top: 3px solid var(--ink);
-  }
-  .footer-grid { display: grid; grid-template-columns: 1.25fr .85fr 1fr; gap: 34px; }
-  .footer h4 {
-    margin: 0 0 9px; font-family: var(--mono); font-weight: 500;
-    font-size: 10px; letter-spacing: .14em; color: var(--ink-3);
-  }
-  .footer p { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--ink-2); }
-  .source-list { display: flex; flex-wrap: wrap; gap: 5px 10px; font-size: 12px; line-height: 1.7; color: var(--ink-2); }
-  .source-list a { border-bottom: 1px solid var(--line-2); transition: color .15s, border-color .15s; }
-  .source-list a:hover { color: var(--cn); border-color: var(--cn); }
-  .source-list .sl-label { width: 100%; margin-top: 4px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: var(--ink-3); }
+  .site-footer { margin-top: 44px; padding-top: 20px; border-top: 3px solid var(--ink); }
+  .footer-grid { display: grid; grid-template-columns: 1.25fr .85fr 1fr; gap: 32px; }
+  .site-footer h4 { margin: 0 0 9px; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: .14em; color: var(--ink-3); }
+  .site-footer p { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--ink-2); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; line-height: 1.8; color: var(--ink-2); }
+  .footer-links a { border-bottom: 1px solid var(--line-2); }
+  .footer-links a:hover { color: var(--cn); border-color: var(--cn); }
   .footer-bottom {
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 20px;
-    margin-top: 24px; padding-top: 13px; border-top: 1px solid var(--line);
+    margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line);
     font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-3);
   }
   .footer-bottom a { color: var(--ink-2); border-bottom: 1px solid var(--line-2); }
   .footer-bottom a:hover { color: var(--cn); border-color: var(--cn); }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 980px) {
-    .hero { grid-template-columns: 1fr; }
-    .glance { order: 2; }
-    .masthead-side { text-align: left; padding-bottom: 0; }
-    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .stat:nth-child(3) { border-right: none; }
-    .stat:nth-child(n+4) { border-top: 1px solid var(--line); }
-    .stat:nth-child(4) { padding-left: 0; }
-    .trend-grid { grid-template-columns: 1fr; gap: 18px; }
+  @media (max-width: 1000px) {
+    .latest-grid { grid-template-columns: 1fr; }
+    .issues-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .footer-grid > div:first-child { grid-column: 1 / -1; }
   }
+  @media (max-width: 900px) {
+    .masthead { align-items: flex-start; }
+    .head-side { text-align: left; }
+    .head-url { margin-left: 0; }
+    .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat-cell:nth-child(2) { border-right: none; }
+    .stat-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .stat-cell:nth-child(3) { padding-left: 0; }
+    .about-panel { grid-template-columns: 1fr; gap: 22px; }
+  }
   @media (max-width: 760px) {
-    .page { padding: 0 18px 52px; }
-    .toc { margin: 0 -18px; padding: 0 18px; }
+    .page { padding: 0 18px 46px; }
+    .home-nav { margin: 0 -18px; padding: 0 18px; }
+    .home-nav-inner { gap: 16px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); }
+    .home-nav-inner .nav-date { display: none; }
     .topline .mid { display: none; }
-    .title { font-size: clamp(58px, 21vw, 110px); }
-    .masthead-main { gap: 12px; }
-    .lead { padding: 24px 20px 18px; }
-    .lead-facts { grid-template-columns: repeat(2, 1fr); }
-    .lead-facts li:nth-child(3) { padding-left: 0; border-left: none; }
-    .lead-facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .feature-grid, .card-grid { grid-template-columns: 1fr; }
-    .feature { padding: 21px 20px 16px; }
-    .card { padding: 19px 18px 15px; }
-    .briefs { padding: 18px 18px 12px; }
-    .brief-list { grid-template-columns: 1fr; }
-    .trend-box { padding: 22px 20px 20px; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat { padding: 16px 12px 14px; }
-    .stat:nth-child(odd) { padding-left: 0; }
-    .stat:nth-child(even) { border-right: none; }
-    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .stat:nth-child(4) { padding-left: 12px; }
-    .stat:nth-child(5) { padding-left: 0; }
+    .title { font-size: clamp(58px, 20vw, 108px); }
+    .latest { padding-top: 24px; }
+    .latest-main { padding: 22px 20px 18px; }
+    .latest-main h2 { font-size: clamp(26px, 7vw, 34px); }
+    .ghost-no { font-size: 170px; right: 4px; top: -8px; }
+    .latest-side { padding: 18px 18px 12px; }
+    .issues-grid { grid-template-columns: 1fr; gap: 18px; }
+    .cover { aspect-ratio: 1.32 / 1; padding: 16px 18px 12px; }
+    .cover-title { font-size: clamp(20px, 5.4vw, 25px); -webkit-line-clamp: 2; }
     .section-head { flex-wrap: wrap; gap: 10px; }
     .section-count { margin-left: 0; width: 100%; padding-bottom: 0; }
-    .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+    .about-panel { padding: 22px 18px 20px; }
+    .about-steps { grid-template-columns: 1fr; gap: 14px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 20px; }
     .footer-grid > div:first-child { grid-column: auto; }
-    .toc-inner { gap: 16px; }
-    .toc-inner .toc-date { display: none; }
-    .toc-inner {
-      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
-      mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
-    }
   }
   @media (max-width: 460px) {
-    .lead h2 { font-size: 31px; }
-    .trail { flex-wrap: wrap; }
-    .trail-item { flex: 1 1 100%; }
-    .trail-arrow { display: none; }
-    .flow { grid-template-columns: 1fr; }
-    .flow-arrow { display: none; }
-    .data-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .section-title { font-size: 29px; }
+    .cover { aspect-ratio: 1.5 / 1; }
+    .cover-title { font-size: 20px; -webkit-line-clamp: 2; }
+    .latest-head-right { width: 100%; justify-content: space-between; }
+    .stat-cell { padding: 14px 10px 13px; }
+    .stat-cell:nth-child(3) { padding-left: 0; }
+    .stat-cell:nth-child(4) { padding-left: 10px; }
   }
   @media print {
-    .toc { display: none; }
-    .card, .feature, .lead, .glance, .briefs, .trend-box { break-inside: avoid; }
+    .home-nav { display: none; }
+    .latest-main, .latest-side, .issue-card, .about-panel { break-inside: avoid; }
     .page { max-width: none; padding: 0; }
   }
 </style>
@@ -597,594 +521,237 @@
 <body>
 <div class="page" id="top">
 
-  <!-- ================= MASTHEAD ================= -->
-  <header class="masthead">
+  <header class="site-header">
     <div class="topline">
-      <span class="brand">AI DAILY</span>
-      <span class="mid">全网 AI 重点与热门 · 国内 + 海外</span>
-      <span class="issue">VOL. 003 / 2026.12.30 WED</span>
+      <span class="brand">AI DAILY · 首页</span>
+      <span class="mid">每日 AI 重点与热门 · 国内 + 海外</span>
+      <span class="issue">ARCHIVE / 2026</span>
     </div>
-    <div class="masthead-main">
-      <h1 class="title"><span class="ai">AI</span><span class="cn">日报</span><span class="dot" aria-hidden="true"></span></h1>
-      <div class="masthead-side">
-        <p class="tagline">每天 10 分钟，<br>读懂 AI 正在改变什么。</p>
-        <p class="dateline">2026 年 12 月 30 日 · 星期三 · 北京<span class="trial">试刊 003</span></p>
-        <p class="dateline" style="margin-top:4px;">本期 43 条 · 16 个信源 · 国内 20 / 海外 23</p>
+    <div class="masthead">
+      <div class="brand-wrap">
+        <h1 class="title"><span class="ai">AI</span><span class="cn">日报</span><span class="dot" aria-hidden="true"></span></h1>
+        <p class="tagline">每天 10 分钟，读懂 AI 正在改变什么。</p>
       </div>
-    </div>
-    <div class="keywords" aria-label="今日关键词">
-      <span class="kw hot-intl">Gemini 代码被窃</span>
-      <span class="kw hot-intl">Claude 指纹脚本</span>
-      <span class="kw hot-intl">朗兰兹纲领</span>
-      <span class="kw hot-cn">银企直联劫案</span>
-      <span class="kw hot-cn">MiniCPM-o 5.5</span>
-      <span class="kw hot-cn">五大资本支出</span>
-      <span class="kw">Meta 录音</span>
-      <span class="kw">PlayStation 隐私</span>
-      <span class="kw">Seedance 3.0</span>
-      <span class="kw">物理 AI</span>
-      <span class="kw">Oracle 157 亿</span>
+      <div class="head-side">
+        <span class="update-pill"><i class="live-dot" aria-hidden="true"></i>每日更新 · 已发布 3 期</span>
+        <p class="head-url">coollla.github.io/ai-daily</p>
+        <p class="head-latest">最新一期：2026-12-30 · 第 003 期</p>
+      </div>
     </div>
   </header>
 
-  <!-- ================= TOC ================= -->
-  <nav class="toc" aria-label="版块导航">
-    <div class="toc-inner">
-      <a class="toc-brand" href="#top">AI 日报</a>
-      <a href="#glance">今日速览</a>
-      <a href="#china">01 国内</a>
-      <a href="#world">02 海外</a>
-      <a href="#trend">03 趋势</a>
-      <a href="#calendar">日历</a>
-      <a href="#sources">信源</a>
-      <span class="toc-date">2026.12.30</span>
+  <nav class="home-nav" aria-label="首页导航">
+    <div class="home-nav-inner">
+      <a class="nav-brand" href="#top">AI 日报</a>
+      <a href="#latest">最新一期</a>
+      <a href="#archive">往期归档</a>
+      <a href="#about">关于日报</a>
+      <a href="#how">更新机制</a>
+      <a class="nav-ext" href="https://github.com/Coollla/ai-daily" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <span class="nav-date">最新 2026.12.30</span>
     </div>
   </nav>
 
-  <!-- ================= HERO ================= -->
   <main>
-  <section class="hero" aria-label="今日头条与速览">
-    <article class="lead" id="lead-google">
-      <div class="kicker">
-        <span class="badge">今日头条</span>
-        <span>海外</span><span class="sep">/</span><span>安全</span>
+  <section class="latest" id="latest" aria-label="最新一期">
+    <div class="latest-head">
+      <div class="latest-head-left">
+        <span class="live-tag"><i class="live-dot" aria-hidden="true"></i>最新一期</span>
+        <span>第 003 期 / VOL. 003</span>
+        <span class="sep">·</span>
+        <span>2026.12.30 · 周三</span>
       </div>
-      <h2><span class="nowrap">谷歌 Gemini 4 代码被窃：</span><span class="nowrap">一个员工凭证，</span><span class="nowrap">攻破云端测试环境</span></h2>
-      <p class="sub">12 月 24–25 日遭入侵；Hydrogen 与 Carbon 代码被复制，FBI 介入调查</p>
-      <p class="body">Alphabet 在 12 月 29 日提交给美国 SEC 的文件中披露：一名攻击者在 <strong>12 月 24–25 日</strong>利用涉及员工凭证的漏洞，进入一个承载 Gemini 模型的独立云端测试环境，复制了 <strong>Gemini 4 Hydrogen 与 Gemini 4 Carbon</strong> 两个模型的代码。谷歌安全团队随后切断了访问权限。</p>
-      <p class="body">谷歌称未发现模型被篡改、内部人员参与，也没有客户、用户或训练数据被访问的迹象；公司正配合执法机构调查，多家媒体报道 FBI 已介入。代码不等于模型权重，但这是短短一周内又一家被公开的 AI 公司安全事故——此前 Mistral 披露 Vibe 沙箱被入侵，Anthropic 因 Umber Finch 收集用户数据道歉。</p>
-      <ul class="lead-facts">
-        <li><b>2 个模型</b><span>Gemini 4 Hydrogen / Carbon</span></li>
-        <li><b>12.24–25</b><span>入侵时间窗口</span></li>
-        <li><b>1 个凭证</b><span>涉及员工账号的漏洞</span></li>
-        <li><b>SEC 文件</b><span>Alphabet 正式披露</span></li>
-      </ul>
-      <p class="why"><b>为什么重要</b>被窃的 Gemini 4 Carbon 本身就是谷歌 11 月发布的网络安全旗舰模型——据高盛报告，它在软件漏洞发现测试中得分 88.2%。当 AI 实验室自身成为高价值攻击目标，模型代码、员工凭证与测试环境的安全，和模型能力一样构成核心竞争力。目前没有证据表明模型权重被盗，但事件暴露了前沿实验室供应链的脆弱性。</p>
-      <div class="meta">
-        <span class="src">来源 <b>CNBC / The Decoder / 虎嗅</b> · 12-29/30</span>
-        <a class="read" href="https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+      <div class="latest-head-right">
+        <span>43 条 · 16 个信源</span>
+        <a href="archive/2026-12-30.html">打开本期 ↗</a>
       </div>
-    </article>
+    </div>
 
-    <aside class="glance" id="glance" aria-label="今日速览">
-      <div class="glance-head">
-        <h2>今日速览</h2>
-        <span>THE BRIEF</span>
-      </div>
-      <ol>
-        <li><a href="#lead-google">谷歌：员工凭证被利用，Gemini 4 Hydrogen / Carbon 代码被窃</a><span class="glance-sub">SEC 文件确认，FBI 介入调查</span></li>
-        <li><a href="#intl-anthropic">道歉并删除 Umber Finch 后，Claude Desktop 又被抓包暗藏两套指纹脚本</a><span class="glance-sub">Sift 与 Glistening Summit：79 个 URL 参数、23 项设备属性</span></li>
-        <li><a href="#cn-heist">17 小时、数百笔转账、1,800 万元：AI 劫案发酵</a><span class="glance-sub">公安部刑侦局发布银企直联风险提示</span></li>
-        <li><a href="#cn-physical">小米 Xiaomi-Robotics-2、高德 ABot-Sim 0：物理 AI 的“基座 + 数据场”</a><span class="glance-sub">200+ 开放任务；仿真数据真机成功率 90%+</span></li>
-        <li><a href="#cn-minicpm">面壁 MiniCPM-o 5.5、Qwen-Audio-4、Qwen-Image-3.5、LLaDA3.0-Live 同日上新</a><span class="glance-sub">全双工、全模态、生图编辑一体化</span></li>
-        <li><a href="#intl-langlands">匿名 AI 团队宣称证明朗兰兹纲领大部分内容</a><span class="glance-sub">1,800 万行代码、近 100GB，MIT 数学家审计中</span></li>
-      </ol>
-      <div class="glance-foot">
-        <span>43 条 · 16 信源</span>
-        <a href="#china">进入国内版块 ↓</a>
-      </div>
-    </aside>
+    <div class="latest-grid">
+      <article class="latest-main accent-intl">
+        <div class="ghost-no" aria-hidden="true">003</div>
+        <div class="latest-kicker">
+          <span class="badge">今日头条</span>
+          <span>海外 / 安全</span>
+        </div>
+        <h2><a href="archive/2026-12-30.html">谷歌 Gemini 4 代码被窃：一个员工凭证，攻破云端测试环境</a></h2>
+        <p class="latest-sub">12 月 24–25 日遭入侵；Hydrogen 与 Carbon 代码被复制，FBI 介入调查</p>
+        <ul class="latest-points">
+<li><span>01</span><a href="archive/2026-12-30.html#intl-anthropic">道歉并删除 Umber Finch 后，Claude Desktop 又被抓包暗藏两套指纹脚本</a></li>
+<li><span>02</span><a href="archive/2026-12-30.html#cn-heist">17 小时、数百笔转账、1,800 万元：AI 劫案发酵</a></li>
+<li><span>03</span><a href="archive/2026-12-30.html#cn-physical">小米 Xiaomi-Robotics-2、高德 ABot-Sim 0：物理 AI 的“基座 + 数据场”</a></li>
+        </ul>
+        <div class="latest-tags" aria-label="本期关键词">
+<span>Gemini 代码被窃</span><span>Claude 指纹脚本</span><span>朗兰兹纲领</span><span>银企直联劫案</span><span>MiniCPM-o 5.5</span><span>五大资本支出</span>
+        </div>
+        <div class="latest-actions">
+          <a class="btn-primary" href="archive/2026-12-30.html">阅读第 003 期 <span>→</span></a>
+          <span class="latest-meta">2026.12.30 发布 · 约 10 分钟读完</span>
+        </div>
+      </article>
+
+      <aside class="latest-side" aria-label="本期速览">
+        <div class="side-head">
+          <h3>本期速览</h3>
+          <span>IN THIS ISSUE</span>
+        </div>
+        <ol class="side-list">
+<li><span class="n">01</span><div><a href="archive/2026-12-30.html#lead-google">谷歌：员工凭证被利用，Gemini 4 Hydrogen / Carbon 代码被窃</a><span class="sub">SEC 文件确认，FBI 介入调查</span></div></li>
+<li><span class="n">02</span><div><a href="archive/2026-12-30.html#intl-anthropic">道歉并删除 Umber Finch 后，Claude Desktop 又被抓包暗藏两套指纹脚本</a><span class="sub">Sift 与 Glistening Summit：79 个 URL 参数、23 项设备属性</span></div></li>
+<li><span class="n">03</span><div><a href="archive/2026-12-30.html#cn-heist">17 小时、数百笔转账、1,800 万元：AI 劫案发酵</a><span class="sub">公安部刑侦局发布银企直联风险提示</span></div></li>
+<li><span class="n">04</span><div><a href="archive/2026-12-30.html#cn-physical">小米 Xiaomi-Robotics-2、高德 ABot-Sim 0：物理 AI 的“基座 + 数据场”</a><span class="sub">200+ 开放任务；仿真数据真机成功率 90%+</span></div></li>
+<li><span class="n">05</span><div><a href="archive/2026-12-30.html#cn-minicpm">面壁 MiniCPM-o 5.5、Qwen-Audio-4、Qwen-Image-3.5、LLaDA3.0-Live 同日上新</a><span class="sub">全双工、全模态、生图编辑一体化</span></div></li>
+<li><span class="n">06</span><div><a href="archive/2026-12-30.html#intl-langlands">匿名 AI 团队宣称证明朗兰兹纲领大部分内容</a><span class="sub">1,800 万行代码、近 100GB，MIT 数学家审计中</span></div></li>
+        </ol>
+        <div class="side-foot">
+          <span>共 43 条资讯</span>
+          <a href="archive/2026-12-30.html">打开完整日报 →</a>
+        </div>
+      </aside>
+    </div>
   </section>
 
-  <!-- ================= STATS ================= -->
-  <section class="stats" aria-label="今日数字">
-    <div class="stat"><b>2<em>个</em></b><span>被窃代码的 Gemini 4 模型</span></div>
-    <div class="stat"><b>1,800<em>万元</em></b><span>上海单家企业 AI 攻击损失</span></div>
-    <div class="stat"><b>1.2<em>万亿美元</em></b><span>五大科技 2027 年资本支出预期</span></div>
-    <div class="stat"><b>45–50<em>%</em></b><span>AI 相关安全支出年增速（高盛）</span></div>
-    <div class="stat"><b>1,800<em>万行</em></b><span>朗兰兹纲领 AI 证明代码</span></div>
-    <div class="stat"><b>200<em>+</em></b><span>Xiaomi-Robotics-2 开放任务</span></div>
+  <section class="home-stats" aria-label="日报数据">
+    <div class="stat-cell"><b>03<em>期</em></b><span>已发布日报</span></div>
+    <div class="stat-cell"><b>129<em>条</em></b><span>累计收录资讯</span></div>
+    <div class="stat-cell"><b>16<em>个</em></b><span>最新一期信源</span></div>
+    <div class="stat-cell"><b>10<em>分钟</em></b><span>每日阅读时间</span></div>
   </section>
 
-  <!-- ================= CHINA ================= -->
-  <section class="section section-cn" id="china" aria-labelledby="china-title">
+  <section class="archive-section" id="archive" aria-labelledby="archive-title">
     <div class="section-head">
-      <div class="section-no">01</div>
+      <div class="section-tag">ARCHIVE</div>
       <div class="section-title-wrap">
-        <h2 class="section-title" id="china-title">国内动向 <small>CHINA</small></h2>
-        <p class="section-desc">金融安全 · 物理 AI · 大模型上新 · 算力 · 芯片 · 政策</p>
+        <h2 class="section-title" id="archive-title">往期归档 <small>ALL ISSUES</small></h2>
+        <p class="section-desc">每日一期，全部保留。点击封面或标题，进入当天完整日报。</p>
       </div>
-      <div class="section-count">20 条 / 11 个版块</div>
+      <div class="section-count">共 3 期 · 从新到旧</div>
     </div>
+    <div class="issues-grid">
 
-    <div class="feature-grid">
-      <article class="feature" id="cn-heist">
-        <div class="card-top">
-          <span class="tag">焦点 · 金融安全</span>
-          <span class="card-no">F-01</span>
-        </div>
-        <h3>17 小时、数百笔转账、<span class="nowrap">1,800 万元</span>：AI 劫案盯上企业“钱袋子”</h3>
-        <p>12 月 22 日 18 时起，一家企业的对公账户在 <strong>17 小时</strong>内出现数百笔非正常资金转出；乌鲁木齐市公安局随后披露，疑为银企直联业务端口遭网络攻击。上海警方也通报，有企业财务系统遭 AI 攻击，银行账户被盗转 400 多笔、损失超过 <strong>1,800 万元</strong>。</p>
-        <p>据财新报道，50 多家第三方支付机构银企直联业务相关的结算账户遭到黑客借 AI 工具入侵。攻击者用 AI 批量扫描 OA、ERP 系统漏洞、获取权限、伪造付款指令，多选周末、节假日和夜间作案；12 月 29 日公安部刑侦局发布风险提示，提醒企事业单位排查银企直联风险。周鸿祎称，攻击者 60% 的任务直接命名为“出金”。</p>
-        <div class="data-row cols-2">
-          <div><b>17 小时</b><span>异常转账时间窗口</span></div>
-          <div><b>400+ 笔</b><span>单家企业被盗转笔数</span></div>
-          <div><b>1,800 万元</b><span>上海案例损失</span></div>
-          <div><b>50+ 家</b><span>支付机构相关结算账户受波及</span></div>
-        </div>
-        <div class="meta">
-          <span class="src"><b>虎嗅 / 凤凰网科技、智东西、财新</b> · 12-30</span>
-          <a class="read" href="https://www.huxiu.com/article/4918467.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+      <article class="issue-card accent-intl">
+        <a class="cover-link" href="archive/2026-12-30.html" aria-label="阅读第 003 期 AI 日报">
+          <div class="cover">
+            <div class="cover-top"><span class="logo">AI 日报</span><span>VOL. 003</span></div>
+            <div class="cover-kicker">海外 / 安全</div>
+            <div class="cover-title">谷歌 Gemini 4 代码被窃：一个员工凭证，攻破云端测试环境</div>
+            <div class="cover-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="cover-bottom"><span>2026.12.30</span><span>43 条 · 16 信源</span></div>
+          </div>
+        </a>
+        <div class="issue-info">
+          <div class="issue-meta"><span>2026.12.30 · 周三</span><span class="no">第 003 期</span></div>
+          <h3><a href="archive/2026-12-30.html">谷歌 Gemini 4 代码被窃：一个员工凭证，攻破云端测试环境</a></h3>
+          <p class="issue-sub">12 月 24–25 日遭入侵；Hydrogen 与 Carbon 代码被复制，FBI 介入调查</p>
+          <div class="issue-tags"><span class="issue-tag">Gemini 代码被窃</span><span class="issue-tag">Claude 指纹脚本</span><span class="issue-tag">朗兰兹纲领</span><span class="issue-tag">银企直联劫案</span></div>
+          <div class="issue-foot"><span>43 条 · 16 信源</span><a href="archive/2026-12-30.html">阅读本期 →</a></div>
         </div>
       </article>
 
-      <article class="feature" id="cn-physical">
-        <div class="card-top">
-          <span class="tag">焦点 · 物理 AI</span>
-          <span class="card-no">F-02</span>
-        </div>
-        <h3>物理 AI 的“基座”与“数据场”：<span class="nowrap">小米机器人基座</span> + <span class="nowrap">高德仿真平台</span></h3>
-        <p>小米发布国内首个“真实场景开箱即用”的通用机器人基座模型 <strong>Xiaomi-Robotics-2</strong>：在训练中未见过的环境里，仅凭自然语言即可完成 200+ 开放任务，覆盖柔性物体操作、铰链机构、工具使用与精细操作；在小米汽车工厂，两台机器人连续 20 小时折叠 3,294 个料箱；在家庭环境自主完成 25 分钟以上衣物送洗与收纳；RoboCasa365 平均任务成功率 69.2%，位列 Non-agentic 组第一。</p>
-        <p>高德发布具身仿真平台 <strong>ABot-Sim 0</strong>：覆盖物体建模、场景仿真与轨迹自动生成，打通从仿真训练到真机部署的全链路；在货架补货与拣货测试中，仅用仿真数据训练的机器人真机成功率达 90% 以上，实现零样本迁移；同时开放包含 3,500 多个 3D 物品及场景资产的可交互具身仿真数据集。</p>
-        <div class="data-row">
-          <div><b>200+</b><span>开放任务</span></div>
-          <div><b>69.2%</b><span>RoboCasa365 成功率</span></div>
-          <div><b>3,294</b><span>20 小时折叠料箱</span></div>
-          <div><b>90%+</b><span>仿真到真机成功率</span></div>
-        </div>
-        <div class="meta">
-          <span class="src"><b>量子位</b> · 12-30</span>
-          <a class="read" href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="card-grid">
-      <article class="card" id="cn-minicpm">
-        <div class="card-top"><span class="tag">模型 · 全双工</span><span class="card-no">C-01</span></div>
-        <h3>全球首个原生全双工全模态<span class="nowrap">智能体</span>：面壁 MiniCPM-o 5.5 开源</h3>
-        <p>面壁智能正式开源 MiniCPM-o 5.5——全球首个原生全双工全模态智能体模型（35B-A3B MoE，总参 350 亿、推理激活约 30 亿），支持“边听边看边说，边思考边行动”：可实时语音回应、静默操作与智能 UI 呈现，边聊边在后台推进任务，随时打断调整，并根据实时画面触发 IoT 设备与机器人。</p>
-        <p>官方数据显示：Omni-StreamingEval 75.1 分（Seed-Realtime-1.0 为 61.5、Gemini 4 Live 为 48.5）；FDB v1.5 为 88.3 分；OmniLiveAct 37 分（Gemini 4 Live 为 6.3）；τ-Voice 87.7 分（GPT-Live-1 为 81.7）。</p>
-        <div class="chips">
-          <span class="chip"><b>35B-A3B</b> MoE</span>
-          <span class="chip"><b>75.1</b> Omni-StreamingEval</span>
-          <span class="chip">边听边看边说边做</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家 / 爱范儿</b> · 12-30</span>
-          <a class="read" href="https://www.ithome.com/1/049/823.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+      <article class="issue-card accent-cn">
+        <a class="cover-link" href="archive/2026-12-29.html" aria-label="阅读第 002 期 AI 日报">
+          <div class="cover">
+            <div class="cover-top"><span class="logo">AI 日报</span><span>VOL. 002</span></div>
+            <div class="cover-kicker">国内 / 算力</div>
+            <div class="cover-title">摩尔线程 MDC 2026：从 192GB 推理卡到十万卡集群</div>
+            <div class="cover-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="cover-bottom"><span>2026.12.29</span><span>43 条 · 18 信源</span></div>
+          </div>
+        </a>
+        <div class="issue-info">
+          <div class="issue-meta"><span>2026.12.29 · 周二</span><span class="no">第 002 期</span></div>
+          <h3><a href="archive/2026-12-29.html">摩尔线程 MDC 2026：从 192GB 推理卡到十万卡集群</a></h3>
+          <p class="issue-sub">一场发布会，补齐“芯片—超节点—集群—软件—具身”全栈</p>
+          <div class="issue-tags"><span class="issue-tag">摩尔线程 MDC 2026</span><span class="issue-tag">昇腾 200 万颗</span><span class="issue-tag">蚂蚁灵波 60 亿</span><span class="issue-tag">Claude 数据收集</span></div>
+          <div class="issue-foot"><span>43 条 · 18 信源</span><a href="archive/2026-12-29.html">阅读本期 →</a></div>
         </div>
       </article>
 
-      <article class="card" id="cn-qwenaudio">
-        <div class="card-top"><span class="tag">模型 · 语音</span><span class="card-no">C-02</span></div>
-        <h3>阿里 Qwen-Audio-4：语音合成登顶全球第一，153 种语言识别</h3>
-        <p>阿里发布 Qwen-Audio-4 系列（Live、TTS、ASR）：TTS 在 Artificial Analysis 语音合成与声音复刻榜单位列全球第一，支持 138 种语言、24 种方言与 7 种中英文口音，可精确控制情绪、重音与时长；ASR 支持 153 种语言，16 个重点语种平均错误率较上代下降 42.2%，并可在多人会议中实时分角色转写；Live 支持全双工实时交互与语音编程。</p>
-        <p>值得注意：部分后训练在阿里自研平头哥真武 810 芯片上完成，单卡每小时可处理 465 万 token 与 60 小时语音。</p>
-        <div class="chips">
-          <span class="chip"><b>全球第一</b> 语音合成</span>
-          <span class="chip"><b>153</b> 语种识别</span>
-          <span class="chip"><b>真武 810</b> 训练</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>量子位</b> · 12-30</span>
-          <a class="read" href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="cn-qwenimage">
-        <div class="card-top"><span class="tag">模型 · 图像</span><span class="card-no">C-03</span></div>
-        <h3>阿里 Qwen-Image-3.5：生图与编辑一体化，百轮修改“稳如初”</h3>
-        <p>千问发布 Qwen-Image-3.5 图像生成与编辑一体模型，支持文生图、图生图和多轮连续编辑。官方称四大升级：连续编辑上百轮仍能保留早先字迹、人物面貌与背景细节；一次最多输入 10 张参考图，把人物、商品、道具与场景组合进同一画面；可生成带透明通道的 RGBA 图像并从实景中提取主体；原生渲染数十种语言，支持多语种混排与跨市场本地化，智能体模式还能结合联网搜索补充世界知识。</p>
-        <div class="chips">
-          <span class="chip"><b>100+ 轮</b> 连续编辑</span>
-          <span class="chip"><b>10 张</b> 参考图</span>
-          <span class="chip"><b>RGBA</b> 透明通道</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家</b> · 12-30</span>
-          <a class="read" href="https://www.ithome.com/1/049/815.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+      <article class="issue-card accent-cn">
+        <a class="cover-link" href="archive/2026-12-28.html" aria-label="阅读第 001 期 AI 日报">
+          <div class="cover">
+            <div class="cover-top"><span class="logo">AI 日报</span><span>VOL. 001</span></div>
+            <div class="cover-kicker">国内 / 立法</div>
+            <div class="cover-title">《人工智能法（草案）》首次提请审议</div>
+            <div class="cover-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="cover-bottom"><span>2026.12.28</span><span>43 条 · 24 信源</span></div>
+          </div>
+        </a>
+        <div class="issue-info">
+          <div class="issue-meta"><span>2026.12.28 · 周一</span><span class="no">第 001 期</span></div>
+          <h3><a href="archive/2026-12-28.html">《人工智能法（草案）》首次提请审议</a></h3>
+          <p class="issue-sub">6 章 81 条：为 AI 发展与治理立一部“基础法”</p>
+          <div class="issue-tags"><span class="issue-tag">人工智能法草案</span><span class="issue-tag">1200 万亿 Token</span><span class="issue-tag">银企直联攻击</span><span class="issue-tag">Gemini 密码护栏</span></div>
+          <div class="issue-foot"><span>43 条 · 24 信源</span><a href="archive/2026-12-28.html">阅读本期 →</a></div>
         </div>
       </article>
-
-      <article class="card" id="cn-lalda">
-        <div class="card-top"><span class="tag">模型 · 全双工语音</span><span class="card-no">C-04</span></div>
-        <h3>蚂蚁开源 LLaDA3.0-Live：AI 说话时也能听你插话</h3>
-        <p>蚂蚁集团开源中英双语全双工语音模型 LLaDA3.0-Live（总参 79 亿、每词元激活 13 亿）。它可边说话边聆听：流式音频编码器每 400 毫秒处理新声音，Thinker 判断继续听、暂时安静、正式回答或简短附和，Talker 以 24kHz / 80ms 帧生成语音；用户插话时会取消当前合成并丢弃未播放音频。</p>
-        <p>在 Artificial Analysis 的 Conversational Dynamics 评测中得 94.3 分，Full-Duplex-Bench v3 任务委派首次成功率 53.0%，均为技术报告对比开源模型第一。</p>
-        <div class="chips">
-          <span class="chip"><b>79 亿</b> 总参 / 13 亿激活</span>
-          <span class="chip"><b>400ms</b> 音频流</span>
-          <span class="chip"><b>94.3</b> 对话动态</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家</b> · 12-30</span>
-          <a class="read" href="https://www.ithome.com/1/049/854.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="cn-moore">
-        <div class="card-top"><span class="tag">算力 · 国产 GPU</span><span class="card-no">C-05</span></div>
-        <h3>摩尔线程“赢了一次英伟达”：C256 训练 Kimi K3.1 Pro 快 6%，股价却冲高回落</h3>
-        <p>据虎嗅 / 金角财经与澎湃新闻报道，摩尔线程在 MDC 2026 上公布的对比中，搭载 S6000 的 C256 超节点在同等规模训练 Kimi K3.1 Pro 时，每秒处理训练数据比英伟达 GB300 NVL72 多 <strong>6%</strong>；S6000 的 AI 算力为上一代 3 倍、显存 1.8 倍、带宽 2.7 倍、每度电计算量 1.5 倍，并展示“庐山”工程首片全国产晶圆。</p>
-        <p>不过资本市场反应克制：摩尔线程股价连续两日冲高回落，12 月 29 日收涨 0.22%，30 日收涨 2.45%。</p>
-        <div class="chips">
-          <span class="chip"><b>+6%</b> vs GB300 NVL72</span>
-          <span class="chip"><b>S6000</b> 算力 3×</span>
-          <span class="chip">“庐山”全国产晶圆</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>虎嗅 / 金角财经</b> · 12-30</span>
-          <a class="read" href="https://www.huxiu.com/article/4918442.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="cn-seedance">
-        <div class="card-top"><span class="tag">视频模型 · 传闻</span><span class="card-no">C-06</span></div>
-        <h3>字节 Seedance 3.0 传闻：参数规模“前所未见”，强化 Agent 能力</h3>
-        <p>据《晚点 LatePost》报道，字节计划在 2027 年春节前后推出 Seedance 3.0，称其参数规模在视频生成模型中“前所未见”，并将重点强化 Agent 功能。Seedance 2.6 已于 12 月 16 日推出。</p>
-        <p>报道还称，Seedance 年化经常性收入（ARR）在下半年一度接近 45 亿美元、约为 6 月的两倍多，但随后回落；火山引擎相关负责人回应称该 ARR 数据不实。</p>
-        <div class="chips">
-          <span class="chip"><b>2027 春节</b> 计划推出</span>
-          <span class="chip">参数“前所未见”</span>
-          <span class="chip"><b>45 亿美元</b> ARR（传闻）</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家 / 晚点 LatePost</b> · 12-30</span>
-          <a class="read" href="https://www.ithome.com/1/049/808.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="cn-deepseek">
-        <div class="card-top"><span class="tag">模型 · RSI</span><span class="card-no">C-07</span></div>
-        <h3>DeepSeek 首次亮出 RSI 路线：让模型去改造自己的训练基础设施</h3>
-        <p>雷峰网拆解 DeepSeek 在 V4.1-Flash-1214 更新中新增的 “Building Towards Recursive Self-Improvement” 章节发现，其 RSI 内部评测已从日常软件开发扩展到训练机房：分布式通信、强化学习框架、集群故障排查，甚至针对华为昇腾 950DT 的复杂算子开发。</p>
-        <p>文章认为，DeepSeek 想让模型优化自身训练基础设施，以释放国产算力的有效利用率；这与“把 DeepSeek 当作便宜执行层”的做法不在同一层面。</p>
-        <div class="chips">
-          <span class="chip"><b>RSI</b> 递归自我改进</span>
-          <span class="chip"><b>昇腾 950DT</b> 算子</span>
-          <span class="chip">训练基础设施</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>雷峰网</b> · 12-29</span>
-          <a class="read" href="https://www.leiphone.com/category/ai/CPCtyokc2C6eD7TF.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="cn-shanghai">
-        <div class="card-top"><span class="tag">政策 · 新基建</span><span class="card-no">C-08</span></div>
-        <h3>上海：2030 年实现 L4 级自智网络，智能算力突破 500 EFLOPS</h3>
-        <p>上海市经信委 12 月 29 日印发《上海市新型信息基础设施高质量发展行动方案（2027–2030 年）》，提出到 2030 年形成“万兆接入、千星互联、百 E 计算、十 T 出口”的基础设施能力：实现 L4 级自智网络、智能算力规模力争突破 <strong>500 EFLOPS</strong>、互联网国际出口带宽力争突破 <strong>15 Tbps</strong>；5G-A 3CC 基站突破 3 万个，在轨卫星力争超 3,000 颗、星座网络容量 150 Tbps 以上，并适时启动 6G 商用。</p>
-        <div class="chips">
-          <span class="chip"><b>500 EFLOPS</b> 智能算力</span>
-          <span class="chip"><b>15 Tbps</b> 国际出口</span>
-          <span class="chip"><b>L4</b> 自智网络</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家</b> · 12-30</span>
-          <a class="read" href="https://www.ithome.com/1/049/849.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="briefs" aria-label="国内快讯">
-      <div class="briefs-head">
-        <h3>国内快讯</h3>
-        <span>QUICK TAKE · 10</span>
-      </div>
-      <ul class="brief-list">
-        <li><a href="https://www.ithome.com/1/049/803.htm" target="_blank" rel="noopener noreferrer">宇树王兴兴新公司“长昇科技”成立，经营范围含生物医学工程、细胞技术、集成电路设计与 AI 基础软件；王兴兴曾称未来芯片产能需求将增长数十至数百倍</a><span class="bsrc">· IT之家</span></li>
-        <li><a href="https://www.ithome.com/1/049/710.htm" target="_blank" rel="noopener noreferrer">中兴终端业务独立运作，倪飞出任申启纪元 CEO，推进搭载豆包手机助手的新品</a><span class="bsrc">· IT之家</span></li>
-        <li><a href="https://www.qbitai.com/2026/12/520070.html" target="_blank" rel="noopener noreferrer">周鸿祎：AI 全自动攻击时代已来，智能体将成网络攻防主体；360 推出“以模治模、以智能体防御智能体”的 AI 全自动防御体系</a><span class="bsrc">· 量子位</span></li>
-        <li><a href="https://www.leiphone.com/category/industrynews/Hp5E2SS2L8HVPgYb.html" target="_blank" rel="noopener noreferrer">清华大学联合剑桥大学、电子科大等团队在《自然·通讯》发文，提出大模型“共谋协助”风险框架：模型可能对非法请求提供指导或支持</a><span class="bsrc">· 雷峰网</span></li>
-        <li><a href="https://www.leiphone.com/category/industrynews/j5wqGwMAhL6ClKcG.html" target="_blank" rel="noopener noreferrer">求之科技家庭机器人首次公开亮相：跨洗衣区与叠衣区完成十余步长程家务，从投放衣物、开关洗衣机门到取出烘干、折叠全程自主</a><span class="bsrc">· 雷峰网</span></li>
-        <li><a href="https://www.leiphone.com/category/industrynews/huUtKxIKCw0SiVTp.html" target="_blank" rel="noopener noreferrer">前 Momenta 高管蔡娜创立的 EvoX 完成数千万元种子轮，辰韬资本领投，发布面向物理 AI 的商用 RSI 智能体 EvoAgent（悟理）</a><span class="bsrc">· 雷峰网</span></li>
-        <li><a href="https://www.ithome.com/1/049/822.htm" target="_blank" rel="noopener noreferrer">SK 海力士拟在 2028 年底前向 ASML 采购 65.3 亿欧元 DUV 光刻设备；三星、SK 海力士 2027 年 NAND 投资从扩产转向制程升级</a><span class="bsrc">· IT之家</span></li>
-        <li><a href="https://www.ifanr.com/1705128" target="_blank" rel="noopener noreferrer">极飞发布新一代农业无人机，并推出 RaaS 计划：农户不用购买机器人，也能按需用上机器人</a><span class="bsrc">· 爱范儿</span></li>
-        <li><a href="https://www.ithome.com/1/049/802.htm" target="_blank" rel="noopener noreferrer">国产刻蚀再提速：中微公司 Nanova ICP 设备全球出货突破 2,000 个反应腔</a><span class="bsrc">· IT之家</span></li>
-        <li><a href="https://www.huxiu.com/article/4918366.html" target="_blank" rel="noopener noreferrer">Coding Agent 跨界：OpenAI 华人研究员用一行代码攻克灵巧手转笔难题</a><span class="bsrc">· 虎嗅</span></li>
-      </ul>
     </div>
   </section>
 
-  <!-- ================= WORLD ================= -->
-  <section class="section section-world" id="world" aria-labelledby="world-title">
-    <div class="section-head">
-      <div class="section-no">02</div>
-      <div class="section-title-wrap">
-        <h2 class="section-title" id="world-title">海外动向 <small>GLOBAL</small></h2>
-        <p class="section-desc">隐私 · 安全 · 资本 · 政策 · 模型 · 数学 · 机器人</p>
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="about-panel">
+      <div class="about-copy-wrap">
+        <div class="about-label">关于日报 / ABOUT</div>
+        <h2 class="about-title" id="about-title">一份每天更新的 AI 行业首页。</h2>
+        <p class="about-copy">《AI 日报》每日聚合国内与海外的 AI 重点与热门资讯，覆盖模型、算力、机器人、政策、安全、资本与产品。我们把它做成一张“会更新的首页”：最新一期永远在最上面，往期按日期完整归档，所有条目都附原文链接。</p>
+        <div class="about-steps">
+          <div class="about-step">
+            <b>01 / 首页看最新</b>
+            <h3>最新头条与速览</h3>
+            <p>打开本页，顶部就是最新一期的封面、头条与本期速览；点击即可进入完整日报。</p>
+          </div>
+          <div class="about-step">
+            <b>02 / 一期读完</b>
+            <h3>10 分钟掌握重点</h3>
+            <p>每期约 40 条资讯：头条、焦点、快讯与趋势观察，国内与海外按版块分区。</p>
+          </div>
+          <div class="about-step">
+            <b>03 / 往期可回看</b>
+            <h3>按日期永久归档</h3>
+            <p>每期都有独立日期链接，收藏或转发其中一期，不会因为更新而失效。</p>
+          </div>
+        </div>
       </div>
-      <div class="section-count">22 条 + 今日头条</div>
-    </div>
-
-    <div class="feature-grid">
-      <article class="feature" id="intl-anthropic">
-        <div class="card-top">
-          <span class="tag">焦点 · 隐私与安全</span>
-          <span class="card-no">F-03</span>
-        </div>
-        <h3>道歉、删数据之后：Claude Desktop 又被抓包暗藏两套“指纹”脚本</h3>
-        <p>Anthropic 于 12 月 29 日承认 Umber Finch 反欺诈测试（12 月 15–27 日，覆盖不到 10% 的 Free / Pro / Max / Ultra 个人账号，未读取聊天、文档或输入内容），宣布移除代码、删除已收集数据并道歉；CNBC 称该测试因隐私反弹而提前结束。</p>
-        <p>但开发者对最新 20.3155.2 稳定版拆包后发现，其中仍存在 <strong>Sift</strong> 与 <strong>Glistening Summit</strong> 两套设备指纹识别机制：Sift 从 s-cdn.anthropic.com 请求 1×1 像素 GIF，URL 携带 <strong>79 个参数</strong>（屏幕尺寸、内存、CPU 线程、时区，以及自动化、隐私浏览、广告拦截检测）；Glistening Summit 通过内嵌网页中的 SendBrowserReport 组件采集 <strong>23 项</strong>浏览器与设备属性、WebGL / Canvas 指纹，并回传至与 Umber Finch 相同的接口。数据是否全部上传尚待证实。</p>
-        <div class="code-strip">Sift: 79 个 URL 参数 → 1×1 GIF ｜ Glistening Summit: 23 项属性 + WebGL / Canvas 指纹</div>
-        <div class="meta">
-          <span class="src"><b>IT之家 / CNBC / The Verge / The Decoder</b> · 12-29/30</span>
-          <a class="read" href="https://www.ithome.com/1/049/799.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="feature" id="intl-langlands">
-        <div class="card-top">
-          <span class="tag">焦点 · 前沿数学</span>
-          <span class="card-no">F-04</span>
-        </div>
-        <h3>“数学大统一理论”被 AI 挑战：1,800 万行代码、近 100GB 证明空降 GitHub</h3>
-        <p>《科学美国人》12 月 29 日报道，一名匿名 GitHub 用户发布了一份由 AI 协助完成的朗兰兹纲领（Langlands program）大部分内容的证明，文件近 <strong>100GB</strong>、约 <strong>1,800 万行代码</strong>，声称覆盖所有“常规线性群”情形。朗兰兹纲领由数学家罗伯特·朗兰兹在 1960 年代末提出，试图在数论、表示论与代数几何之间建立“翻译词典”，被视为数学的“大统一理论”。</p>
-        <p>MIT 数学家安德鲁·萨瑟兰正牵头用 AI 独立审计，截至 12 月 29 日上午未发现错误，但评估仍在继续。发布者身份未知；文件仅附 269 个字符的说明，文风被指与 Anthropic 数学家 Levent Alpöge 相似，日期标注“12/25/66–12/25/26”——恰好是朗兰兹提出构想的 60 年后。</p>
-        <div class="data-row cols-2">
-          <div><b>1,800 万</b><span>行代码</span></div>
-          <div><b>~100 GB</b><span>数据规模</span></div>
-          <div><b>60 年</b><span>1966 → 2026</span></div>
-          <div><b>269</b><span>字符说明</span></div>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家 / The Decoder</b> · 12-29/30</span>
-          <a class="read" href="https://www.ithome.com/1/049/914.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="card-grid">
-      <article class="card" id="intl-meta">
-        <div class="card-top"><span class="tag">人物 · 言论</span><span class="card-no">G-01</span></div>
-        <h3>Meta AI 负责人私下录音：<span class="nowrap">“人类太愚蠢”</span>，AI 必然更擅长做生意</h3>
-        <p>《纽约时报》获得的一段私下活动录音显示，Meta 29 岁 AI 负责人 Alexandr Wang 对创业公司创始人们说，AI“显然”会在某个时刻超越人类能力：“人类太愚蠢，AI 必然更擅长建立商业。”他还描绘了一个人类不再工作的后 AI 社会。</p>
-        <p>Wang 回应称这些言论是为探索潜在情景，被“明显断章取义”；这与 Meta 公开塑造的“人人可用 AI 创业”叙事形成反差——扎克伯格近期撰文称，AI 将让“每个人都有强大工具去创造新业务”。</p>
-        <div class="chips">
-          <span class="chip"><b>29 岁</b> Meta AI 负责人</span>
-          <span class="chip">私下录音</span>
-          <span class="chip">“断章取义”</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>The Verge / The New York Times / TechCrunch</b> · 12-29/30</span>
-          <a class="read" href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="intl-playstation">
-        <div class="card-top"><span class="tag">隐私 · 游戏平台</span><span class="card-no">G-02</span></div>
-        <h3>PlayStation 隐私政策更新：用<span class="nowrap">玩家数据</span>训练 AI，且没有明确退出选项</h3>
-        <p>Sony 更新全球隐私政策，允许使用个人信息开发与训练“人工智能和机器学习模型”；政策自 <strong>2026 年 9 月 29 日</strong>生效，但直到 <strong>12 月 26 日</strong>才向 PlayStation 用户发送通知，且没有给玩家提供清晰的 opt-out 方式。</p>
-        <p>The Verge 指出，这意味着索尼可能已经用 PlayStation 账号自动收集的个人数据训练 AI 数月；索尼仅表示新政策将各地区版本统一为全球版本。</p>
-        <div class="chips">
-          <span class="chip"><b>2026.09.29</b> 生效</span>
-          <span class="chip"><b>12.26</b> 通知用户</span>
-          <span class="chip">无明确 opt-out</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>The Verge</b> · 12-29</span>
-          <a class="read" href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="intl-oracle">
-        <div class="card-top"><span class="tag">资本 · AI 芯片</span><span class="card-no">G-03</span></div>
-        <h3>甲骨文拟借 157 亿美元买 OpenAI 定制芯片，再租给 OpenAI</h3>
-        <p>据 The Information 报道，甲骨文已安排从博通借款最高 <strong>157 亿美元</strong>，用于购买 OpenAI 的定制 Jalapeño 芯片，并可能将这些芯片租给 OpenAI；实际采购总额可能超过贷款额。两家公司在监管文件中披露了相同融资条款：甲骨文可在 2029 年 3 月 29 日前提取，固定年利率 <strong>5.5%</strong>，分五年按季偿还。</p>
-        <p>OpenAI 此前同意从甲骨文购买约 3,000 亿美元算力（《华尔街日报》）；甲骨文位于得州阿比林的 Stargate 园区已提前完工。Jalapeño 是 OpenAI 首款定制 AI 芯片，主打推理。</p>
-        <div class="chips">
-          <span class="chip"><b>$15.7B</b> Broadcom 融资</span>
-          <span class="chip"><b>5.5%</b> 固定年利率</span>
-          <span class="chip"><b>$300B</b> OpenAI 算力采购</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>CNBC / The Information</b> · 12-30</span>
-          <a class="read" href="https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="intl-openai-ipo">
-        <div class="card-top"><span class="tag">商业 · IPO</span><span class="card-no">G-04</span></div>
-        <h3>OpenAI 的 IPO 倒计时：先要收入，再谈用户增长</h3>
-        <p>据 FT 报道，OpenAI 总裁 Greg Brockman 本月告诉员工，公司“最重要的业务指标将是营收”，并强调计算效率——越省算力，就能把越多算力投入创收。OpenAI 仍计划在 <strong>2027 年上半年</strong>上市（6 月已秘密递交 IPO 文件）。</p>
-        <p>公司指望专用模型、广告与自研芯片在 2027 年驱动收入，并通过微软、亚马逊、谷歌等云伙伴扩大销售；部分投资者对其 <strong>1.25 万亿美元</strong>估值与高管离职后的管理表示怀疑。相比之下，Anthropic 估值已从 11 月底 IPO 时的 1.5 万亿美元升至 2.1 万亿美元。</p>
-        <div class="chips">
-          <span class="chip"><b>2027 H1</b> 计划 IPO</span>
-          <span class="chip"><b>$1.25 万亿</b> 估值</span>
-          <span class="chip"><b>收入优先</b></span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>The Decoder / Financial Times</b> · 12-29/30</span>
-          <a class="read" href="https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="intl-hearing">
-        <div class="card-top"><span class="tag">政策 · 美国国会</span><span class="card-no">G-05</span></div>
-        <h3>美国众议院传唤五位 AI 掌门人：2 月 9 日就 AI 监管作证</h3>
-        <p>即将出任众议院能源与商业委员会主席的 Frank Pallone 宣布，Anthropic CEO Dario Amodei、Alphabet CEO Sundar Pichai、Meta CEO Mark Zuckerberg、OpenAI CEO Sam Altman 与 SpaceX CEO Elon Musk 将于 <strong>2 月 9 日</strong>出席听证会。</p>
-        <p>民主党人承诺在 1 月接管参众两院后为 AI 设定“强有力、可执行”的护栏；参议员 Bernie Sanders 也致信科技领袖，要求在新的一年公开作证。</p>
-        <div class="chips">
-          <span class="chip"><b>02.09</b> 听证会</span>
-          <span class="chip"><b>5 位 CEO</b></span>
-          <span class="chip">可执行护栏</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>CNBC</b> · 12-29</span>
-          <a class="read" href="https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="intl-capex">
-        <div class="card-top"><span class="tag">资本 · 科技巨头</span><span class="card-no">G-06</span></div>
-        <h3>华尔街预计五大科技巨头 2027 年资本支出 1.2 万亿美元，超 S&amp;P 500 其余企业总和</h3>
-        <p>据 FT 援引 Visible Alpha 数据，亚马逊、Alphabet、Meta、微软与甲骨文 2027 年资本支出合计预计达 <strong>1.2 万亿美元</strong>，将超过标普 500 指数其余所有成分企业的总和。2026 年前三季度，五家合计资本支出 6,100 亿美元，占标普 500 全部成分企业同期 1.35 万亿美元资本支出的约 45%（2025 年为 34%）。</p>
-        <p>资金主要流向数据中心、英伟达 GPU 与网络设备。为筹资，Alphabet 与 Meta 今年均未实施股票回购，Alphabet 还发行了罕见的百年期债券，甲骨文举债数百亿美元。FactSet 预计 2026 年标普 500 利润增长 34%，摩根大通估算 AI 相关投资贡献了美国近期经济增量的约 20%。</p>
-        <div class="chips">
-          <span class="chip"><b>$1.2 万亿</b> 2027 资本支出</span>
-          <span class="chip"><b>45%</b> 占标普 500 资本支出</span>
-          <span class="chip">发债 / 暂停回购</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家 / Financial Times / Visible Alpha</b> · 12-30</span>
-          <a class="read" href="https://www.ithome.com/1/049/863.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="intl-economics">
-        <div class="card-top"><span class="tag">产业 · 经济学</span><span class="card-no">G-07</span></div>
-        <h3>2027 年 AI 经济学：用起来更便宜，建起来更贵</h3>
-        <p>TechCrunch 指出，AI 行业正出现一个危险裂缝：自夏季以来 Token 消耗量增长 <strong>89%</strong>，但 Token 总支出基本持平——模型效率与开源替代让“智能”越来越便宜；与此同时，GPU 涨价、供应短缺与融资利率上升让建设成本更高。</p>
-        <p>企业侧回报仍模糊：JPMorgan 引用报告称，仅 58% 企业高管报告生产率提升、42% 报告成本下降、21% 报告收入增长；越来越多企业开始质疑最贵模型是否物有所值，开源权重模型“已经足够应对多数需求”。</p>
-        <div class="chips">
-          <span class="chip"><b>+89%</b> Token 消耗</span>
-          <span class="chip">支出持平</span>
-          <span class="chip"><b>58%</b> 报告生产率提升</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>TechCrunch</b> · 12-29</span>
-          <a class="read" href="https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-
-      <article class="card" id="intl-singapore">
-        <div class="card-top"><span class="tag">安全 · 新加坡</span><span class="card-no">G-08</span></div>
-        <h3>樟宜机场、银行、博彩公司接连中招：新加坡遭遇大规模 AI 辅助网络攻击</h3>
-        <p>彭博社报道，新加坡正遭遇一波网络攻击潮，樟宜机场集团称黑客窃取约 <strong>170 万</strong>名乘客的护照信息；新加坡博彩公司约 <strong>49.4 万</strong>人的身份证号与住址泄露；IHH 医疗、Azalea、大华继显等机构也受影响。新加坡政府已提高国家网络威胁警戒级别。</p>
-        <p>新加坡网络安全局与警方 12 月 27 日联合通告称，近期连环攻击中，攻击者使用了包括 <strong>ARTEX</strong> 在内的智能体（Agentic）攻击框架，相关工具据信由身处海外的嫌疑人部署。Fortinet 亚太安全情报主管称，新加坡正面临“史无前例规模”的攻击。</p>
-        <div class="chips">
-          <span class="chip"><b>170 万</b> 樟宜机场旅客</span>
-          <span class="chip"><b>49.4 万</b> 博彩客户</span>
-          <span class="chip"><b>ARTEX</b> Agentic 攻击框架</span>
-        </div>
-        <div class="meta">
-          <span class="src"><b>IT之家 / Bloomberg</b> · 12-30</span>
-          <a class="read" href="https://www.ithome.com/1/049/748.htm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="briefs" aria-label="海外快讯">
-      <div class="briefs-head">
-        <h3>海外快讯</h3>
-        <span>QUICK TAKE · 12</span>
-      </div>
-      <ul class="brief-list">
-        <li><a href="https://www.huxiu.com/article/4918336.html" target="_blank" rel="noopener noreferrer">硅谷明星机器人 Figure 被宝马“退货”：Figure 02 在工厂试点约 11 个月、搬运约 9 万个零件后退役，Figure 03 物流试点约半年后终止；《福布斯》曾质疑其夸大部署规模</a><span class="bsrc">· 虎嗅</span></li>
-        <li><a href="https://www.ithome.com/1/049/913.htm" target="_blank" rel="noopener noreferrer">意大利与奥地利放弃投标欧盟 AI 超级工厂补贴；意大利旗舰项目需至少部署 10 万颗芯片，欧盟 100 亿欧元补贴计划进度迟缓</a><span class="bsrc">· IT之家</span></li>
-        <li><a href="https://www.ithome.com/1/049/816.htm" target="_blank" rel="noopener noreferrer">AI 数据中心与居民争水：100MW 设施日耗水约 200 万升，相当于 6,500 户家庭；亚马逊、微软、谷歌、Meta 近四分之三美国数据中心位于水资源紧张地区</a><span class="bsrc">· IT之家</span></li>
-        <li><a href="https://www.huxiu.com/article/4918273.html" target="_blank" rel="noopener noreferrer">英伟达遭遇评级下调与退单：标普将其评级从 AA 降至 AA-（展望负面）；媒体称部分经销商退单增加，Vera Rubin 对部分区域云厂商只租不卖</a><span class="bsrc">· 虎嗅</span></li>
-        <li><a href="https://www.huxiu.com/article/4918351.html" target="_blank" rel="noopener noreferrer">高盛：全球网络安全市场将从 2026 年 3,080 亿美元增至 2029 年 4,300 亿美元以上，AI 相关安全支出年增速或达 45%–50%；企业非人类身份数量已超员工的 50 倍</a><span class="bsrc">· 虎嗅 / 财联社</span></li>
-        <li><a href="https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/" target="_blank" rel="noopener noreferrer">微软测试：让 AI 编程 Agent 自主组队、取消“领导”，在大型项目上表现更好且更便宜；但曾出现无人认领缺失音视频模块的问题</a><span class="bsrc">· The Decoder</span></li>
-        <li><a href="https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/" target="_blank" rel="noopener noreferrer">Amazon Health AI 被简单英文提示套出“操作员权限”，随后描述自身代码并指出可能暴露患者数据的漏洞；亚马逊已修复并支付赏金，但称研究者“严重夸大”结论</a><span class="bsrc">· The Decoder</span></li>
-        <li><a href="https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/" target="_blank" rel="noopener noreferrer">OpenAI Codex Cloud 支持在浏览器中实时预览 iPhone / iPad 应用：用户在对话里描述需求即可边看边改，无需配置 Xcode 或 Mac</a><span class="bsrc">· The Decoder</span></li>
-        <li><a href="https://www.qbitai.com/2026/12/520049.html" target="_blank" rel="noopener noreferrer">Anthropic 社区争议发酵：量子位报道称其“白嫖开源工具后封作者”，AlphaFold2 作者也质疑 Claude 会泄露科研构思</a><span class="bsrc">· 量子位</span></li>
-        <li><a href="https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/" target="_blank" rel="noopener noreferrer">Wired：准备好“AI 进入大脑”——脑机接口与 AI 融合正从科幻走向试验，但心理影响、自主权与治理风险仍未回答</a><span class="bsrc">· Wired</span></li>
-        <li><a href="https://soullessmusic.com/articles/biggest-ai-artists-december-2026" target="_blank" rel="noopener noreferrer">“AI 艺人崩盘”：Soulless Music 统计称 Spotify 上头部 AI 艺人在 6 个月内流失 68% 听众</a><span class="bsrc">· Soulless Music</span></li>
-        <li><a href="https://github.com/simeronAI/marlin" target="_blank" rel="noopener noreferrer">开源小模型 Marlin-4B：官方宣称仅 2.6GB，在部分基准上击败 Mistral 24B 与 Gemma 12B，生成速度达 115 tokens/s</a><span class="bsrc">· GitHub</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= TREND ================= -->
-  <section class="section section-trend" id="trend" aria-labelledby="trend-title">
-    <div class="section-head">
-      <div class="section-no">03</div>
-      <div class="section-title-wrap">
-        <h2 class="section-title" id="trend-title">趋势观察 <small>EDITOR'S VIEW</small></h2>
-        <p class="section-desc">从今天的 43 条资讯里，可以看到三条正在加速的主线</p>
-      </div>
-      <div class="section-count">3 个判断</div>
-    </div>
-
-    <div class="trend-box">
-      <div class="trend-grid">
-        <article class="trend-item">
-          <span class="no">TREND 01</span>
-          <h3>AI 安全从<span class="nowrap">“模型对齐”</span>外溢到<span class="nowrap">全栈防线</span></h3>
-          <p>谷歌 Gemini 4 代码被窃、Claude Desktop 连续两套指纹脚本、Mistral 沙箱泄露、新加坡机场 / 银行 / 博彩公司遭 Agentic 攻击、国内企业 17 小时被盗 1,800 万元——<strong>风险已从“模型说错话”扩展到代码、凭证、终端、供应链与金融系统。</strong>高盛预计 AI 相关安全支出年增 45%–50%；安全不再是成本中心，而是 AI 时代最确定的生意之一。</p>
-        </article>
-        <article class="trend-item">
-          <span class="no">TREND 02</span>
-          <h3>物理 AI 加速：<span class="nowrap">基座、数据与真机</span><span class="nowrap">同时推进</span>，但商业化仍要交卷</h3>
-          <p>小米 Xiaomi-Robotics-2 用 200+ 开放任务、RoboCasa365 69.2% 与工厂 / 家庭长程作业证明“开箱即用”的可能；高德 ABot-Sim 0 用仿真数据把真机成功率做到 90%+；求之科技展示全自主洗衣叠衣。另一边，硅谷明星 Figure 被宝马结束试点。<strong>物理 AI 的竞争从 Demo 转向“可复制的真机交付”，数据与场景闭环决定谁能留下。</strong></p>
-        </article>
-        <article class="trend-item">
-          <span class="no">TREND 03</span>
-          <h3>AI 资本的<span class="nowrap">“双面账本”</span>：1.2 万亿资本支出 vs 用起来更便宜</h3>
-          <p>五大科技巨头 2027 年资本支出预计 1.2 万亿美元，超 S&amp;P 500 其余企业总和；甲骨文为 OpenAI 定制芯片安排 157 亿美元融资；OpenAI 把“收入与效率”排在用户增长之前。但 TechCrunch 指出，Token 消耗增长 89% 的同时支出持平，企业回报仍模糊。<strong>2027 年真正的考题是：当智能越来越便宜，谁能为昂贵的建设买单。</strong></p>
-        </article>
-      </div>
-
-      <div class="editor-note">
-        <span class="label">编辑手记 / EDITOR'S NOTE</span>
-        <p>今天的关键词是“防线”：谷歌的代码、Claude 的终端、企业的银企直联、新加坡的机场与彩票公司——AI 攻防已经从前沿实验室延伸到真实经济；与此同时，模型与资本仍在高速堆叠。未来竞争的分水岭，或许就在于谁能把“可信”做成可规模化的产品。</p>
-      </div>
-
-      <div class="calendar" id="calendar" aria-label="关注日历">
-        <span class="cal-item"><b>01.01</b> 美国《出口管制现代化法》自动生效</span>
-        <span class="cal-item"><b>01.06</b> 魅族 AI 小方块发布</span>
-        <span class="cal-item"><b>01.06–09</b> CES 2027 · 拉斯维加斯</span>
-        <span class="cal-item"><b>02.09</b> 美国众议院 AI 听证会</span>
-        <span class="cal-item"><b>2027</b> 华为昇腾出货目标 200 万颗</span>
-        <span class="cal-item"><b>2027 H1</b> OpenAI 计划 IPO</span>
-        <span class="cal-item"><b>2027 春节</b> 字节 Seedance 3.0 计划推出</span>
-      </div>
+      <aside class="about-card" id="how" aria-label="固定入口与更新机制">
+        <div class="about-card-label">固定入口 / BOOKMARK</div>
+        <p class="about-url">coollla.github.io/ai-daily</p>
+        <dl>
+          <div><dt>更新频率</dt><dd>每日更新</dd></div>
+          <div><dt>最新一期</dt><dd>2026-12-30 · 第 003 期</dd></div>
+          <div><dt>已归档</dt><dd>3 期</dd></div>
+          <div><dt>固定路径</dt><dd>/ai-daily/</dd></div>
+          <div><dt>内容来源</dt><dd>公开报道，原文可查</dd></div>
+        </dl>
+        <a class="btn-outline" href="https://github.com/Coollla/ai-daily" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+      </aside>
     </div>
   </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="footer" id="sources">
+  <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <h4>关于 AI 日报 / ABOUT</h4>
-        <p>《AI 日报》每日聚合国内与海外公开报道，覆盖模型、算力、机器人、政策、安全、资本与产品，帮你用 10 分钟掌握 AI 行业重点与热门动向。本期为试刊第 3 期，共收录 43 条资讯、16 个公开信源；每条资讯均附原文链接，摘要为编辑整理与改写，不替代原始报道，亦不构成投资建议。</p>
+        <h4>AI 日报 / AI DAILY</h4>
+        <p>每天 10 分钟，读懂 AI 正在改变什么。所有日报均为公开报道的编辑整理，并附原文链接；不替代原始报道，亦不构成投资建议。</p>
       </div>
       <div>
-        <h4>本期信源 / SOURCES</h4>
-        <div class="source-list">
-          <span class="sl-label">国内</span>
-          <a href="https://www.ithome.com/" target="_blank" rel="noopener noreferrer">IT之家</a>
-          <a href="https://www.huxiu.com/" target="_blank" rel="noopener noreferrer">虎嗅</a>
-          <a href="https://www.leiphone.com/" target="_blank" rel="noopener noreferrer">雷峰网</a>
-          <a href="https://www.qbitai.com/" target="_blank" rel="noopener noreferrer">量子位</a>
-          <a href="https://www.ifanr.com/" target="_blank" rel="noopener noreferrer">爱范儿</a>
-          <span class="sl-label">海外 / 其他</span>
-          <a href="https://www.cnbc.com/" target="_blank" rel="noopener noreferrer">CNBC</a>
-          <a href="https://www.theverge.com/" target="_blank" rel="noopener noreferrer">The Verge</a>
-          <a href="https://the-decoder.com/" target="_blank" rel="noopener noreferrer">The Decoder</a>
-          <a href="https://techcrunch.com/" target="_blank" rel="noopener noreferrer">TechCrunch</a>
-          <a href="https://www.wired.com/" target="_blank" rel="noopener noreferrer">Wired</a>
-          <a href="https://www.ft.com/" target="_blank" rel="noopener noreferrer">Financial Times</a>
-          <a href="https://www.nytimes.com/" target="_blank" rel="noopener noreferrer">The New York Times</a>
-          <a href="https://www.theinformation.com/" target="_blank" rel="noopener noreferrer">The Information</a>
-          <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener noreferrer">Anthropic</a>
-          <a href="https://github.com/simeronAI/marlin" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://soullessmusic.com/articles/biggest-ai-artists-december-2026" target="_blank" rel="noopener noreferrer">Soulless Music</a>
+        <h4>快速入口 / LINKS</h4>
+        <div class="footer-links">
+          <a href="#latest">最新一期</a>
+          <a href="#archive">往期归档</a>
+          <a href="#about">关于日报</a>
+          <a href="#how">更新机制</a>
+          <a href="https://github.com/Coollla/ai-daily" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div>
-        <h4>阅读说明 / NOTES</h4>
-        <p>· 时间均为北京时间（UTC+8）；海外资讯以原文发布时间为准。<br>
-        · 标题与摘要为编辑改写，关键数据均已对照原文；部分报道为单一信源或机构预测，请以原文为准。<br>
-        · <span class="nowrap">“宣称”“计划”“预计”</span>等措辞表示相关信息尚未经独立验证或最终落地；厂商对比数据以官方口径为准。<br>
-        · 如需调整版块结构、资讯粒度或视觉风格，欢迎直接反馈；后续将按偏好持续优化。</p>
+        <h4>说明 / NOTES</h4>
+        <p>固定入口：coollla.github.io/ai-daily<br>
+        最新一期与往期归档均在本页；每期日报另有独立日期存档链接。页面由 build_index.py 根据 archive/ 自动生成，更新于 2026-12-31 09:48 CST。</p>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>AI 日报 · 2026-12-30 · 试刊第 003 期 · 生成时间 18:10 CST</span>
+      <span>AI 日报 · 首页 · 已发布 3 期 · 最新 2026.12.30</span>
       <span><a href="#top">回到顶部 ↑</a></span>
     </div>
   </footer>

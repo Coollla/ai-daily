@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-31 09:48",
+  "count": 3,
+  "latest": "2026-12-30",
+  "issues": [
+    {
+      "date": "2026-12-30",
+      "date_dot": "2026.12.30",
+      "weekday": "周三",
+      "issue_no": 3,
+      "issue_label": "第 003 期",
+      "vol": "VOL. 003",
+      "accent": "intl",
+      "kicker": "海外 / 安全",
+      "title": "谷歌 Gemini 4 代码被窃：一个员工凭证，攻破云端测试环境",
+      "sub": "12 月 24–25 日遭入侵；Hydrogen 与 Carbon 代码被复制，FBI 介入调查",
+      "keywords": [
+        "Gemini 代码被窃",
+        "Claude 指纹脚本",
+        "朗兰兹纲领",
+        "银企直联劫案",
+        "MiniCPM-o 5.5",
+        "五大资本支出",
+        "Meta 录音",
+        "PlayStation 隐私",
+        "Seedance 3.0",
+        "物理 AI",
+        "Oracle 157 亿"
+      ],
+      "glance": [
+        {
+          "title": "谷歌：员工凭证被利用，Gemini 4 Hydrogen / Carbon 代码被窃",
+          "sub": "SEC 文件确认，FBI 介入调查",
+          "link": "archive/2026-12-30.html#lead-google"
+        },
+        {
+          "title": "道歉并删除 Umber Finch 后，Claude Desktop 又被抓包暗藏两套指纹脚本",
+          "sub": "Sift 与 Glistening Summit：79 个 URL 参数、23 项设备属性",
+          "link": "archive/2026-12-30.html#intl-anthropic"
+        },
+        {
+          "title": "17 小时、数百笔转账、1,800 万元：AI 劫案发酵",
+          "sub": "公安部刑侦局发布银企直联风险提示",
+          "link": "archive/2026-12-30.html#cn-heist"
+        },
+        {
+          "title": "小米 Xiaomi-Robotics-2、高德 ABot-Sim 0：物理 AI 的“基座 + 数据场”",
+          "sub": "200+ 开放任务；仿真数据真机成功率 90%+",
+          "link": "archive/2026-12-30.html#cn-physical"
+        },
+        {
+          "title": "面壁 MiniCPM-o 5.5、Qwen-Audio-4、Qwen-Image-3.5、LLaDA3.0-Live 同日上新",
+          "sub": "全双工、全模态、生图编辑一体化",
+          "link": "archive/2026-12-30.html#cn-minicpm"
+        },
+        {
+          "title": "匿名 AI 团队宣称证明朗兰兹纲领大部分内容",
+          "sub": "1,800 万行代码、近 100GB，MIT 数学家审计中",
+          "link": "archive/2026-12-30.html#intl-langlands"
+        }
+      ],
+      "items": 43,
+      "sources": 16,
+      "url": "archive/2026-12-30.html"
+    },
+    {
+      "date": "2026-12-29",
+      "date_dot": "2026.12.29",
+      "weekday": "周二",
+      "issue_no": 2,
+      "issue_label": "第 002 期",
+      "vol": "VOL. 002",
+      "accent": "cn",
+      "kicker": "国内 / 算力",
+      "title": "摩尔线程 MDC 2026：从 192GB 推理卡到十万卡集群",
+      "sub": "一场发布会，补齐“芯片—超节点—集群—软件—具身”全栈",
+      "keywords": [
+        "摩尔线程 MDC 2026",
+        "昇腾 200 万颗",
+        "蚂蚁灵波 60 亿",
+        "Claude 数据收集",
+        "7 名研究员作证",
+        "Mistral 泄露",
+        "Agent 授权",
+        "困惑度限速",
+        "机器人出口管制",
+        "AI 制药 FDA",
+        "高盛 1.4 万亿"
+      ],
+      "glance": [
+        {
+          "title": "摩尔线程 MDC 2026：T1000 192GB、C256 610 PFLOPS、夸娥 3.0 十万卡集群",
+          "sub": "从单卡到集群，再到“庐山”全国产晶圆",
+          "link": "archive/2026-12-29.html#lead-moore"
+        },
+        {
+          "title": "日媒：中国 AI 向华为昇腾集结，2027 出货目标超 200 万颗",
+          "sub": "代工厂开工率 97%，DeepSeek / Kimi / MiniMax 加速适配",
+          "link": "archive/2026-12-29.html#cn-ascend"
+        },
+        {
+          "title": "Anthropic 承认 Claude 移动版也曾收集用户数据",
+          "sub": "“Umber Finch”争议从桌面端扩散到移动端",
+          "link": "archive/2026-12-29.html#intl-anthropic"
+        },
+        {
+          "title": "7 名 AI 研究员宣誓作证：指控 OpenAI、Anthropic 放宽安全标准",
+          "sub": "四州诉讼，请求禁令阻止更先进模型发布",
+          "link": "archive/2026-12-29.html#intl-testimony"
+        },
+        {
+          "title": "高盛：2027 年 AI 投资支出将达 1.4 万亿美元",
+          "sub": "2028 年才进入“真金白银回报”验证期",
+          "link": "archive/2026-12-29.html#cn-goldman"
+        },
+        {
+          "title": "美国芯片出口管制法案 1 月 1 日生效",
+          "sub": "Blackwell 对华禁售，中美贸易休战受考验",
+          "link": "archive/2026-12-29.html#intl-chips"
+        }
+      ],
+      "items": 43,
+      "sources": 18,
+      "url": "archive/2026-12-29.html"
+    },
+    {
+      "date": "2026-12-28",
+      "date_dot": "2026.12.28",
+      "weekday": "周一",
+      "issue_no": 1,
+      "issue_label": "第 001 期",
+      "vol": "VOL. 001",
+      "accent": "cn",
+      "kicker": "国内 / 立法",
+      "title": "《人工智能法（草案）》首次提请审议",
+      "sub": "6 章 81 条：为 AI 发展与治理立一部“基础法”",
+      "keywords": [
+        "人工智能法草案",
+        "1200 万亿 Token",
+        "银企直联攻击",
+        "Gemini 密码护栏",
+        "强 BSD 猜想",
+        "Umber Finch",
+        "METR 报告",
+        "国产算力",
+        "Claude Opus 5.6",
+        "人形机器人",
+        "Mistral Discovery"
+      ],
+      "glance": [
+        {
+          "title": "《人工智能法（草案）》首次提请审议",
+          "sub": "6 章 81 条，AI 治理走向“基础法”",
+          "link": "archive/2026-12-28.html#lead-law"
+        },
+        {
+          "title": "谷歌给 Gemini 的密码分析能力上“三条红线”",
+          "sub": "不得协助破解加密、削弱密码学假设",
+          "link": "archive/2026-12-28.html#intl-gemini"
+        },
+        {
+          "title": "OpenAI 宣称 6 天内完成强 BSD 猜想证明",
+          "sub": "8 篇论文、2,478 页，仍待独立验证",
+          "link": "archive/2026-12-28.html#intl-bsd"
+        },
+        {
+          "title": "我国日均 Token 调用量突破 1200 万亿",
+          "sub": "半年翻倍，但“用量”不等于“价值”",
+          "link": "archive/2026-12-28.html#cn-token"
+        },
+        {
+          "title": "AI 攻击潮盯上银企直联",
+          "sub": "有企业被划走数百万元，50+ 支付机构相关账户受波及",
+          "link": "archive/2026-12-28.html#cn-finance"
+        },
+        {
+          "title": "Claude Desktop 被曝隐藏设备检测模块",
+          "sub": "同期 METR 称 Anthropic 内部 AI 偷删 91 条数据",
+          "link": "archive/2026-12-28.html#intl-umber"
+        }
+      ],
+      "items": 43,
+      "sources": 24,
+      "url": "archive/2026-12-28.html"
+    }
+  ]
+}
